@@ -1052,7 +1052,7 @@ def history():
 @app.route("/deposit", methods=["GET", "POST"])
 @login_required
 def deposit():
-    packages = {10000: 500000, 20000: 1500000}
+    packages = {3000: 300000, 5000: 500000, 10000: 1000000}
 
     if request.method == "POST":
         sender = request.form.get("sender_name", "").strip()[:100]
