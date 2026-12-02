@@ -272,6 +272,7 @@ def account_name():
 
     account = str(body.get("account_number", "")).strip()
     bank_code = str(body.get("bank_code", "")).strip()
+    selected_bank_name = str(body.get("bank_name", "")).strip()
 
     if not account.isdigit() or len(account) != 10:
         return {"error": "Enter a valid 10-digit account number."}, 400
@@ -308,7 +309,7 @@ def account_name():
         session["transfer_recipient"] = {
             "account_name": name,
             "account_number": details.get("accountNumber", account),
-            "bank_name": details.get("bankName", ""),
+            "bank_name": details.get("bankName") or selected_bank_name,
             "bank_code": bank_code
         }
 
