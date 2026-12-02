@@ -231,36 +231,21 @@ def transfer_bank():
 def api_banks():
     if not demo_activated(session["user_id"]):
         return {"error": "Your demo wallet is not activated."}, 403
-    try:
-        token = monnify_token()
 
-        response = requests.get(
-            MONNIFY_URL + "/api/v1/banks",
-            headers={"Authorization": "Bearer " + token},
-            timeout=30
-        )
+    # Simulated bank list for demo transfers
+    banks = [
+        {"name": "Access Bank (DEMO)", "code": "100001"},
+        {"name": "First Bank (DEMO)", "code": "100002"},
+        {"name": "GTBank (DEMO)", "code": "100003"},
+        {"name": "UBA (DEMO)", "code": "100004"},
+        {"name": "Zenith Bank (DEMO)", "code": "100005"},
+        {"name": "Wema Bank (DEMO)", "code": "100006"},
+        {"name": "Fidelity Bank (DEMO)", "code": "100007"},
+        {"name": "Union Bank (DEMO)", "code": "100008"},
+        {"name": "OPay (DEMO)", "code": "100009"}
+    ]
 
-        data = response.json()
-
-        if not response.ok or not data.get("requestSuccessful"):
-            app.logger.error("Monnify bank response: %s", data)
-            return {
-                "error": data.get("responseMessage", "Bank list unavailable.")
-            }, 502
-
-        banks = data.get("responseBody", [])
-
-        return {
-            "banks": [
-                {"name": b["name"], "code": str(b["code"])}
-                for b in banks
-                if b.get("name") and b.get("code")
-            ]
-        }
-
-    except Exception:
-        app.logger.exception("Monnify bank list error")
-        return {"error": "Unable to connect to Monnify."}, 502
+    return {"banks": banks}
 
 
 @app.route("/api/account-name", methods=["POST"])
@@ -268,62 +253,45 @@ def api_banks():
 def account_name():
     if not demo_activated(session["user_id"]):
         return {"error": "Your demo wallet is not activated."}, 403
-    body = request.get_json(silent=True) or {}
 
+    body = request.get_json(silent=True) or {}
     account = str(body.get("account_number", "")).strip()
     bank_code = str(body.get("bank_code", "")).strip()
 
     if not account.isdigit() or len(account) != 10:
         return {"error": "Enter a valid 10-digit account number."}, 400
 
-    if not bank_code.isdigit():
-        return {"error": "Please select a valid bank."}, 400
+    demo_banks = {
+        "100001": "Access Bank (DEMO)",
+        "100002": "First Bank (DEMO)",
+        "100003": "GTBank (DEMO)",
+        "100004": "UBA (DEMO)",
+        "100005": "Zenith Bank (DEMO)",
+        "100006": "Wema Bank (DEMO)",
+        "100007": "Fidelity Bank (DEMO)",
+        "100008": "Union Bank (DEMO)",
+        "100009": "OPay (DEMO)"
+    }
 
-    try:
-        token = monnify_token()
+    bank_name = demo_banks.get(bank_code)
+    if not bank_name:
+        return {"error": "Please select a valid demo bank."}, 400
 
-        response = requests.get(
-            MONNIFY_URL + "/api/v2/disbursements/account/validate",
-            headers={"Authorization": "Bearer " + token},
-            params={
-                "accountNumber": account,
-                "bankCode": bank_code
-            },
-            timeout=30
-        )
+    # This is a simulated account-name lookup, not a real bank enquiry.
+    name = "DEMO RECIPIENT " + account[-4:]
 
-        data = response.json()
+    session["transfer_recipient"] = {
+        "account_name": name,
+        "account_number": account,
+        "bank_name": bank_name,
+        "bank_code": bank_code
+    }
 
-        if not response.ok or not data.get("requestSuccessful"):
-            return {
-                "error": data.get("responseMessage", "Account lookup failed.")
-            }, 400
-
-        details = data.get("responseBody", {})
-        name = details.get("accountName")
-
-        if not name:
-            return {"error": "No account name was returned."}, 404
-
-        session["transfer_recipient"] = {
-            "account_name": name,
-            "account_number": details.get("accountNumber", account),
-            "bank_name": details.get("bankName", ""),
-            "bank_code": bank_code
-        }
-
-        return {
-            "account_name": name,
-            "account_number": details.get("accountNumber", account),
-            "bank_name": details.get("bankName", "")
-        }
-
-    except Exception:
-        app.logger.exception("Account name enquiry error")
-        return {
-            "error": "Could not contact Monnify. Please try again."
-        }, 502
-
+    return {
+        "account_name": name,
+        "account_number": account,
+        "bank_name": bank_name
+    }
 
 
 @app.route("/transfer/bank/amount", methods=["GET", "POST"])
