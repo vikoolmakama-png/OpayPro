@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f5;color:#17251e;font-family:Arial,sans-serif}
+.hero{min-height:100vh;background:linear-gradient(145deg,#004d35,#008f5b,#00b978);padding:35px 23px;color:white}
+.logo{font-size:27px;font-weight:900;color:#00a86b}
+.hero .logo{color:white}
+.logo span{color:#8bffc5}
+.badge{display:inline-block;background:#d8ffea;color:#007b4b;padding:9px 13px;border-radius:30px;font-size:10px;font-weight:bold;margin-top:35px}
+.hero h1{font-size:43px;line-height:1.12;margin:25px 0 12px}
+.hero p{line-height:1.7;color:#e0ffef}
+.buttons{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.btn,button{background:#00a86b;color:white;text-decoration:none;border:0;padding:15px 22px;border-radius:12px;font-weight:bold;display:inline-block}
+.outline{background:transparent;border:1px solid white}
+.card{background:linear-gradient(120deg,#007e52,#00b879);color:white;padding:24px;border-radius:20px;margin:25px 0;box-shadow:0 8px 25px #0002}
+.hero .card{background:#ffffff20;border:1px solid #ffffff45}
+.card h1,.card h2{margin:12px 0}
+small{opacity:.8}
+header{background:white;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px #0001}
+header a,.back,a{color:#008e5b;text-decoration:none}
+main{max-width:550px;margin:auto;padding:20px 17px 80px}
+main .badge{margin-top:10px}
+.section,.formbox{background:white;padding:20px;border-radius:17px;margin:17px 0;box-shadow:0 3px 15px #00000008}
+input{width:100%;padding:15px;margin:9px 0;border:1px solid #dce5df;border-radius:11px;font-size:15px;outline:none}
+input:focus{border-color:#00a86b}
+form button{width:100%;margin-top:8px;cursor:pointer}
+.formbox{max-width:420px;margin:55px auto;padding:27px}
+.formbox h1{margin-top:35px}
+.alert{padding:13px;background:#e1f9ec;color:#007b4b;border-radius:10px;margin:12px 0}
+.transaction{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #edf1ee;gap:10px;font-size:13px}
+.transaction b:last-child{color:#008b58}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;padding:16px;display:flex;justify-content:space-around;box-shadow:0 -3px 12px #0001}
+@media(max-width:450px){.hero h1{font-size:38px}.formbox{margin:25px 15px}}

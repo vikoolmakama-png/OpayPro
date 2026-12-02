@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airtime Receipt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f8;color:#303238;font-family:Arial}
+header{background:white;padding:20px;font-size:20px}
+header a{color:#555;text-decoration:none}
+main{max-width:600px;margin:25px auto;padding:0 16px}
+.receipt{background:white;border-radius:18px;padding:30px}
+.brand{font-size:35px;font-weight:bold;color:#19104f;margin-bottom:40px}
+.brand span{color:#08ad7c}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#08ad7c}
+.amount{text-align:center;color:#08a77a;font-size:35px;font-weight:bold}
+.status{text-align:center;font-size:22px;margin:12px}
+.date{text-align:center;color:#888;font-size:13px}
+.demo{text-align:center;color:#07865e;font-size:11px;margin:22px 0}
+hr{border:0;border-top:1px solid #ddd}
+.row{display:flex;justify-content:space-between;gap:15px;margin:23px 0;font-size:14px}
+.row span:first-child{color:#888}
+.row span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.footer{font-size:12px;color:#888;line-height:1.6;margin-top:35px}
+.actions{display:flex;gap:10px;margin-top:18px}
+.actions a,.actions button{flex:1;padding:14px;text-align:center;border:0;border-radius:25px;background:#08a77a;color:white;text-decoration:none}
+@media print{header,.actions{display:none}}
+</style>
+</head>
+<body>
+<header><a href="/history">‹</a> &nbsp; Airtime Receipt</header>
+<main>
+<section class="receipt">
+<div class="brand"><span>O</span>Pay<small>PRO DEMO</small></div>
+<div class="amount">₦{{ '{:,.2f}'.format(transaction.amount) }}</div>
+<div class="status">✓ Successful</div>
+<div class="date">{{ transaction.created_at }}</div>
+<div class="demo">SIMULATED DEMO TRANSACTION</div>
+<hr>
+<div class="row"><span>Network</span><span>{{ transaction.network }}</span></div>
+<div class="row"><span>Recipient</span><span>{{ transaction.phone }}</span></div>
+<div class="row"><span>Transaction Type</span><span>Demo Airtime Purchase</span></div>
+<div class="row"><span>Reference</span><span>{{ transaction.reference }}</span></div>
+<div class="row"><span>Transaction ID</span><span>{{ transaction.id }}</span></div>
+<hr>
+<div class="footer">This receipt confirms a simulated airtime transaction recorded in OPay Pro Demo. No actual airtime was purchased or delivered. This is not an official OPay receipt or proof of payment.</div>
+</section>
+<div class="actions">
+<a href="/history">History</a>
+<button onclick="window.print()">Print Receipt</button>
+</div>
+</main>
+</body>
+</html>

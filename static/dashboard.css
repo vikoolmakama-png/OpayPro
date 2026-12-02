@@ -1,0 +1,320 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#f7f8fa;
+    color:#20242a;
+    font-family:Arial,sans-serif;
+    padding-bottom:100px;
+}
+
+header{
+    background:#fff;
+    padding:30px 20px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#dff8ee;
+    color:#00a978;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.profile small{
+    color:#888;
+}
+
+.profile h3{
+    font-size:17px;
+    margin-top:4px;
+}
+
+.header-icons{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    font-size:23px;
+}
+
+.header-icons a{
+    color:#222;
+    text-decoration:none;
+}
+
+main{
+    max-width:650px;
+    margin:auto;
+    padding:10px 15px;
+}
+
+.demo-label{
+    color:#008b62;
+    font-size:10px;
+    font-weight:bold;
+    text-align:center;
+    padding:10px;
+    letter-spacing:1px;
+}
+
+.balance-card{
+    background:linear-gradient(120deg,#00ae78,#00c58b);
+    color:white;
+    padding:23px;
+    border-radius:25px;
+    box-shadow:0 8px 20px #00b77b25;
+}
+
+.balance-top,.balance-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+
+.balance-top{
+    font-size:14px;
+}
+
+.balance-top a{
+    color:white;
+    text-decoration:none;
+    border:1px solid #ffffff50;
+    padding:10px;
+    border-radius:25px;
+}
+
+.balance-card h1{
+    font-size:34px;
+    margin:25px 0;
+}
+
+.balance-bottom{
+    font-size:13px;
+    color:#d9fff0;
+}
+
+.balance-bottom a{
+    background:white;
+    color:#009c6b;
+    padding:11px 15px;
+    border-radius:25px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.quick-actions,.services,.email-card,.promo-card{
+    background:white;
+    border-radius:22px;
+    margin-top:20px;
+    padding:20px 12px;
+}
+
+.quick-actions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+    gap:8px;
+}
+
+.action-icon{
+    width:65px;
+    height:65px;
+    margin:auto auto 12px;
+    background:#e0f7ef;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:29px;
+}
+
+.action span{
+    font-size:14px;
+    color:#555;
+}
+
+.email-card{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:23px 17px;
+}
+
+.email-icon{
+    font-size:38px;
+}
+
+.email-card h3{
+    font-size:16px;
+    margin-bottom:9px;
+}
+
+.email-card p,.promo-card p{
+    font-size:13px;
+    color:#858585;
+    line-height:1.5;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    row-gap:24px;
+    text-align:center;
+    padding:25px 8px;
+}
+
+.service div{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    margin:auto auto 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#def7ed;
+    color:#00a875;
+    font-size:27px;
+}
+
+.service span{
+    font-size:13px;
+    color:#666;
+}
+
+.task-card{
+    margin-top:20px;
+    padding:22px;
+    border-radius:22px;
+    background:linear-gradient(110deg,#e1f8ed,#f4f8df);
+}
+
+.task-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+}
+
+.task-heading span{
+    font-size:25px;
+}
+
+.task-card hr{
+    border:0;
+    border-top:1px dashed #c7ded3;
+    margin:18px 0;
+}
+
+.task-content{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.task-emoji{
+    font-size:32px;
+}
+
+.task-text{
+    flex:1;
+}
+
+.task-text h3{
+    font-size:15px;
+    margin-bottom:6px;
+}
+
+.task-text p{
+    font-size:12px;
+    color:#777;
+    line-height:1.5;
+}
+
+.task-content button{
+    background:#00ad77;
+    color:white;
+    border:0;
+    border-radius:25px;
+    padding:12px;
+    font-weight:bold;
+}
+
+.promo-card{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    padding:24px 17px;
+}
+
+.promo-icon{
+    font-size:30px;
+}
+
+.promo-card h3{
+    margin-bottom:8px;
+    font-size:16px;
+}
+
+.disclaimer{
+    text-align:center;
+    color:#888;
+    font-size:10px;
+    padding:20px 10px;
+    line-height:1.6;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    padding:13px 5px 17px;
+    box-shadow:0 -4px 15px #00000008;
+}
+
+.bottom-nav a{
+    text-decoration:none;
+    color:#929292;
+    font-size:11px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+}
+
+.bottom-nav span{
+    font-size:25px;
+}
+
+.bottom-nav .active{
+    color:#00aa78;
+    font-weight:bold;
+}
+
+@media(max-width:380px){
+    .balance-card h1{font-size:29px}
+    .action-icon{width:55px;height:55px}
+    .service div{width:52px;height:52px}
+    .task-card{padding:16px}
+}

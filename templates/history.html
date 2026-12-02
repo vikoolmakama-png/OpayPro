@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transaction History · OPay Pro Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#282b30;font-family:Arial,sans-serif}
+header{height:72px;background:white;display:flex;align-items:center;padding:0 20px;gap:18px;font-size:20px}
+header a{font-size:27px;color:#444;text-decoration:none}
+main{max-width:650px;margin:auto;padding:22px 17px}
+.tag{background:#eee8ff;color:#7954ca;border-radius:13px;padding:15px;margin-bottom:20px;font-size:13px}
+.item{background:white;border-radius:15px;padding:18px;margin-bottom:13px;display:block;text-decoration:none;color:inherit;box-shadow:0 2px 10px #00000005}
+.line{display:flex;justify-content:space-between;gap:12px}
+.name{font-weight:bold;font-size:15px}
+.amount{font-weight:bold;color:#08a77a}
+.meta{color:#888;font-size:12px;margin-top:9px;line-height:1.6}
+.status{color:#08a77a;font-size:12px;margin-top:10px}
+.empty{text-align:center;background:white;border-radius:16px;padding:45px 20px;color:#888}
+</style>
+</head>
+<body>
+<header><a href="/dashboard">‹</a><span>Transaction History</span></header>
+<main>
+<div class="tag">DEMO TRANSACTIONS · SIMULATED FUNDS ONLY</div>
+{% if transactions %}
+  {% for t in transactions %}
+  <a class="item" href="{{ '/airtime/receipt/' if t.transaction_type == 'airtime' else '/transfer/success/' }}{{ t.reference }}">
+    <div class="line">
+      <span class="name">{{ t.recipient_name }}</span>
+      <span class="amount">₦{{ '{:,.2f}'.format(t.amount) }}</span>
+    </div>
+    <div class="meta">{{ t.bank_name or 'Bank not supplied' }} · {{ t.account_number }}<br>{{ t.created_at }}</div>
+    <div class="status">✓ Successful · View receipt</div>
+  </a>
+  {% endfor %}
+{% else %}
+  <div class="empty">No transactions yet.</div>
+{% endif %}
+</main>
+</body>
+</html>

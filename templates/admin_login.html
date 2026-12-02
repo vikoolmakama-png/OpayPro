@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPay Pro | Admin Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;color:#fff;
+ background:radial-gradient(circle at top left,#176bcb,#07152f 65%,#030b1b);
+}
+.glow{position:fixed;width:260px;height:260px;border-radius:50%;
+ background:#168aff;filter:blur(110px);opacity:.35;top:5%;right:5%}
+.card{
+ position:relative;width:100%;max-width:420px;padding:38px 28px;
+ background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
+ border-radius:25px;box-shadow:0 25px 70px #0007;
+ backdrop-filter:blur(18px);text-align:center
+}
+.logo{
+ width:75px;height:75px;margin:0 auto 20px;border-radius:23px;
+ display:grid;place-items:center;font-size:35px;font-weight:bold;
+ background:linear-gradient(135deg,#36a5ff,#0754db);
+ box-shadow:0 10px 35px #168aff66
+}
+h1{font-size:25px;margin:0 0 10px}
+.sub{color:#c5d9f5;font-size:14px;line-height:1.6;margin-bottom:27px}
+label{display:block;text-align:left;font-size:13px;margin:15px 0 8px;color:#dbeaff}
+input{
+ width:100%;padding:16px;border-radius:12px;
+ border:1px solid #ffffff35;background:#071a38;color:white;
+ outline:none;font-size:15px
+}
+input:focus{border-color:#48aaff;box-shadow:0 0 0 3px #168aff25}
+button{
+ width:100%;padding:16px;margin-top:22px;border:0;border-radius:12px;
+ background:linear-gradient(100deg,#168aff,#0754db);
+ color:white;font-weight:bold;font-size:16px;cursor:pointer;
+ box-shadow:0 8px 25px #087aff55
+}
+button:active{transform:scale(.98)}
+.error{background:#ffdddd;color:#9e1b29;padding:11px;border-radius:9px;font-size:13px}
+.secure{margin-top:25px;color:#a9c5e8;font-size:12px}
+.back{display:inline-block;margin-top:20px;color:#9bcaff;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="card">
+ <div class="logo">O</div>
+ <h1>Welcome, Administrator</h1>
+ <p class="sub">OPay Pro Demo Management Portal<br>Sign in to manage demo deposit requests.</p>
+
+ {% with messages = get_flashed_messages() %}
+ {% if messages %}
+ {% for message in messages %}
+ <div class="error">{{ message }}</div>
+ {% endfor %}
+ {% endif %}
+ {% endwith %}
+
+ <form method="POST" action="/admin">
+  <label>Administrator Password</label>
+  <input type="password" name="password" placeholder="Enter your admin password" required autocomplete="current-password">
+  <button type="submit">🔐 Secure Admin Login</button>
+ </form>
+
+ <div class="secure">🛡️ Protected Demo Administration Portal</div>
+ <a class="back" href="/dashboard">← Back to User Dashboard</a>
+</div>
+</body>
+</html>

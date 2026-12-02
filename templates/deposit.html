@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087c45">
+<title>Demo Deposit | OPay Pro</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f7f5;
+    color:#17251e;
+}
+.header{
+    background:linear-gradient(135deg,#075d36,#0a9b59);
+    color:white;
+    padding:25px 20px 65px;
+    border-radius:0 0 28px 28px;
+}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{font-size:21px;font-weight:800}
+.back{
+    color:white;
+    text-decoration:none;
+    background:#ffffff24;
+    padding:10px 14px;
+    border-radius:20px;
+    font-size:13px;
+}
+.header h1{font-size:25px;margin:32px 0 8px}
+.header p{font-size:14px;color:#e0f6e9;line-height:1.5}
+.container{
+    max-width:600px;
+    margin:-38px auto 35px;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    border-radius:19px;
+    padding:20px;
+    margin-bottom:17px;
+    box-shadow:0 5px 22px #123b2010;
+}
+.balance{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.balance small{color:#78877e}
+.balance h2{font-size:27px;margin:8px 0;color:#087c45}
+.badge{
+    background:#e4f7ec;
+    color:#087c45;
+    border-radius:20px;
+    padding:8px 11px;
+    font-size:11px;
+    font-weight:bold;
+}
+.section-title{
+    font-size:17px;
+    margin:0 0 16px;
+}
+.package{
+    border:1px solid #e0eae4;
+    border-radius:15px;
+    padding:17px;
+    margin:12px 0;
+    background:#fbfdfb;
+}
+.package.featured{
+    border:2px solid #0b9955;
+    background:#f1fbf5;
+}
+.package-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.package h3{margin:0;font-size:19px}
+.package p{margin:10px 0 0;color:#718078;font-size:13px}
+.credit{color:#087c45;font-size:23px;font-weight:800;margin-top:12px}
+.tag{
+    font-size:10px;
+    background:#dff5e8;
+    color:#087c45;
+    padding:6px 9px;
+    border-radius:20px;
+    font-weight:bold;
+}
+.account{
+    background:linear-gradient(135deg,#102d20,#075d36);
+    color:white;
+    border-radius:16px;
+    padding:19px;
+}
+.account small{color:#c6e7d3}
+.account h2{font-size:19px;margin:8px 0 20px}
+.account-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-top:1px solid #ffffff24;
+    gap:10px;
+}
+.account-row span{font-size:13px;color:#c6e7d3}
+.account-row strong{text-align:right;font-size:14px}
+.notice{
+    background:#fff8e8;
+    border:1px solid #f1dfb7;
+    color:#76551b;
+    border-radius:12px;
+    padding:13px;
+    font-size:12px;
+    line-height:1.5;
+    margin-top:15px;
+}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input,select{
+    width:100%;
+    padding:15px;
+    border:1px solid #dce6df;
+    border-radius:11px;
+    font-size:15px;
+    background:#fff;
+    outline:none;
+}
+input:focus,select:focus{border-color:#0a9954}
+button{
+    width:100%;
+    border:0;
+    padding:16px;
+    margin-top:18px;
+    border-radius:11px;
+    background:linear-gradient(135deg,#087c45,#0ba45b);
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+}
+button:active{transform:scale(.99)}
+.status{
+    display:inline-block;
+    padding:6px 10px;
+    background:#e8f5ec;
+    color:#087c45;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+.history-item{
+    padding:14px 0;
+    border-bottom:1px solid #edf1ee;
+}
+.history-item:last-child{border-bottom:0}
+.history-item p{margin:6px 0;color:#748078;font-size:12px}
+.flash{
+    background:#fff3df;
+    color:#79521b;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:14px;
+    font-size:13px;
+}
+.footer{
+    text-align:center;
+    color:#89958d;
+    font-size:11px;
+    padding:10px 15px 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="top">
+        <div class="logo">◉ OPay Pro</div>
+        <a class="back" href="/dashboard">← Dashboard</a>
+    </div>
+    <h1>💳 Demo Wallet Deposit</h1>
+    <p>Activate your demo wallet and unlock more features on OPay Pro.</p>
+</header>
+
+<main class="container">
+
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div class="flash">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<section class="card">
+    <div class="balance">
+        <div>
+            <small>Available Demo Balance</small>
+            <h2>₦{{ "{:,.2f}".format(balance) }}</h2>
+        </div>
+        <span class="badge">
+            {% if activated %}● ACTIVE{% else %}● NOT ACTIVE{% endif %}
+        </span>
+    </div>
+</section>
+
+<section class="card">
+    <h3 class="section-title">🎁 Choose Your Demo Package</h3>
+
+    <div class="package">
+        <div class="package-top">
+            <h3>Starter Package</h3>
+            <span class="tag">STARTER</span>
+        </div>
+        <p>Demo package value</p>
+        <div class="credit">₦500,000</div>
+        <p>₦10,000 package selection</p>
+    </div>
+
+    <div class="package featured">
+        <div class="package-top">
+            <h3>Premium Package</h3>
+            <span class="tag">POPULAR</span>
+        </div>
+        <p>Demo package value</p>
+        <div class="credit">₦1,500,000</div>
+        <p>₦20,000 package selection</p>
+    </div>
+</section>
+
+<section class="card">
+    <h3 class="section-title">🏦 Demo Account Information</h3>
+
+    <div class="account">
+        <small>ACCOUNT NAME</small>
+        <h2>9raven Enterprises</h2>
+
+        <div class="account-row">
+            <span>Account Number</span>
+            <strong>5351723663</strong>
+        </div>
+
+        <div class="account-row">
+            <span>Bank</span>
+            <strong>Moniepoint MFB</strong>
+        </div>
+    </div>
+
+    <div class="notice">
+        🛡️ Demo information only. These packages issue fictional,
+        non-withdrawable demo credits. No real payment is requested,
+        collected or verified by this demonstration system.
+    </div>
+</section>
+
+<section class="card">
+    <h3 class="section-title">📝 Submit Demo Deposit Request</h3>
+
+    <form method="POST">
+        <label>Sender's Name</label>
+        <input
+            type="text"
+            name="sender_name"
+            placeholder="Enter sender's name"
+            maxlength="100"
+            required
+        >
+
+        <label>Select Demo Package</label>
+        <select name="package" required>
+            <option value="">Choose a package</option>
+            <option value="10000">₦10,000 — ₦500,000 demo credits</option>
+            <option value="20000">₦20,000 — ₦1,500,000 demo credits</option>
+        </select>
+
+        <button type="submit">Submit Demo Deposit Request →</button>
+    </form>
+
+    <p style="font-size:12px;color:#829087;text-align:center;line-height:1.5">
+        Your request will remain pending until the demo administrator approves it.
+    </p>
+</section>
+
+<section class="card">
+    <h3 class="section-title">📋 Deposit History</h3>
+
+    {% for item in requests %}
+    <div class="history-item">
+        <div class="balance">
+            <strong>₦{{ "{:,.0f}".format(item.demo_credit) }}</strong>
+            <span class="status">{{ item.status }}</span>
+        </div>
+        <p>Package: ₦{{ "{:,.0f}".format(item.package_amount) }}</p>
+        <p>Sender: {{ item.sender_name }}</p>
+        <p>Reference: {{ item.reference }}</p>
+        <p>Date: {{ item.created_at }}</p>
+    </div>
+    {% else %}
+    <p style="color:#829087;font-size:13px">No deposit requests yet.</p>
+    {% endfor %}
+</section>
+
+</main>
+
+<footer class="footer">
+    OPay Pro Demo · Simulated wallet environment<br>
+    No real banking transactions are processed.
+</footer>
+
+</body>
+</html>

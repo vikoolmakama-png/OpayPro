@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OPay Pro Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+<header>
+    <div class="profile">
+        <div class="avatar">O</div>
+        <div>
+            <small>Welcome back</small>
+            <h3>Hi, {{user.fullname}}</h3>
+        </div>
+    </div>
+    <div class="header-icons">
+        <span>♧</span>
+        <span>▣</span>
+        <a href="/rewards">↗</a>
+    </div>
+</header>
+
+<main>
+
+<div class="demo-label">DEMO ACCOUNT · SIMULATED FUNDS</div>
+
+<section class="balance-card">
+    <div class="balance-top">
+        <span>🛡 Available Balance</span>
+        <a href="/history">Transactions ›</a>
+    </div>
+
+    <h1>₦{{"{:,.2f}".format(user.balance)}}</h1>
+
+    <div class="balance-bottom">
+        <span>Demo wallet balance</span>
+        <a href="/deposit">+ Add Money</a>
+    </div>
+</section>
+
+<section class="quick-actions">
+    <a href="/transfer/opay" class="action" style="text-decoration:none;color:inherit">
+        <div class="action-icon">👤</div>
+        <span>To OPay</span>
+    </a>
+    <a href="/transfer/bank" class="action" style="text-decoration:none;color:inherit">
+        <div class="action-icon">🏦</div>
+        <span>To Bank</span>
+    </a>
+    <div class="action">
+        <div class="action-icon">💼</div>
+        <span>Save</span>
+    </div>
+    <div class="action">
+        <div class="action-icon">🤲</div>
+        <span>Loan</span>
+    </div>
+</section>
+
+<section class="email-card">
+    <div class="email-icon">✉️</div>
+    <div>
+        <h3>Take Control, Stay Informed</h3>
+        <p>Manage your OPay Pro demo account with ease.</p>
+    </div>
+</section>
+
+<section class="services" id="services">
+
+    <a href="/airtime" class="service" style="text-decoration:none;color:inherit">
+        <div>📱</div><span>Airtime</span>
+    </a>
+
+    <a href="/data" class="service" style="text-decoration:none;color:inherit">
+        <div>📶</div><span>Data</span>
+    </a>
+
+    <a href="/betting" class="service" style="text-decoration:none;color:inherit">
+        <div>⚽</div><span>Betting</span>
+    </a>
+
+    <a href="/tv" class="service opay-tv-service-link" style="text-decoration:none;color:inherit">
+        <div>📺</div><span>TV</span>
+    </a>
+
+    <div class="service">
+        <div>🔒</div><span>Fixed</span>
+    </div>
+
+    <div class="service">
+        <div>💰</div><span>Loan Center</span>
+    </div>
+
+    <a href="/invite" class="service" style="text-decoration:none;color:inherit">
+        <div>📢</div><span>Invitation</span>
+    </a>
+
+    <a href="/more" class="service" style="text-decoration:none;color:inherit">
+        <div>▦</div><span>More</span>
+    </a>
+
+</section>
+
+<section class="task-card">
+    <div class="task-heading">
+        <h3>Complete Tasks, Earn Cash!</h3>
+        <span>🎁</span>
+    </div>
+    <hr>
+    <div class="task-content">
+        <span class="task-emoji">🎉</span>
+        <div class="task-text">
+            <h3>Demo Rewards</h3>
+            <p>Explore the demo platform and discover its features.</p>
+        </div>
+        <button onclick="alert('Demo feature only. No real reward is available.')">
+            Explore
+        </button>
+    </div>
+</section>
+
+<section class="promo-card">
+    <div class="promo-icon">🎊</div>
+    <div>
+        <h3>Cash up for grabs!</h3>
+        <p>✨ Explore more features on OPay Pro Demo! 🚀</p>
+    </div>
+</section>
+
+<section class="disclaimer">
+    🛡️ OPay Pro is a fictional demonstration platform.
+    🔒 No real banking or financial transactions are processed.
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+    <a href="/dashboard" class="active">
+        <span>🏠</span>Home
+    </a>
+    <a href="#services">
+        <span>🎁</span>Rewards
+    </a>
+    <a href="#services">
+        <span>💰</span>Wealth
+    </a>
+    <a href="/cards">
+        <span>💳</span>Cards
+    </a>
+    <a href="/logout">
+        <span>👤</span>Me
+    </a>
+</nav>
+
+
+<!-- OPAY_TELEGRAM_ANNOUNCEMENT -->
+<style>
+#opayTelegramOverlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,.72);
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+#opayTelegramBox {
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    color:#20252b;
+    border-radius:20px;
+    padding:25px 20px;
+    box-shadow:0 15px 55px rgba(0,0,0,.3);
+    font-family:Arial,sans-serif;
+    text-align:center;
+    animation:opayPop .25s ease-out;
+}
+@keyframes opayPop {
+    from {transform:scale(.88);opacity:0}
+    to {transform:scale(1);opacity:1}
+}
+#opayTelegramBox h2 {
+    color:#087b45;
+    font-size:21px;
+    line-height:1.35;
+    margin:5px 0 14px;
+}
+#opayTelegramBox p {
+    font-size:15px;
+    line-height:1.65;
+    margin:8px 0;
+}
+.opayTelegramButtons {
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+.opayTelegramButtons button,
+.opayTelegramButtons a {
+    flex:1;
+    border:0;
+    border-radius:12px;
+    padding:13px 8px;
+    font-size:15px;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+}
+.opayTelegramCancel {
+    background:#edf0f2;
+    color:#333;
+}
+.opayTelegramJoin {
+    background:#087b45;
+    color:white;
+}
+.opayTelegramOkay {
+    display:block;
+    width:100%;
+    margin-top:10px;
+    background:#e5f5ec;
+    color:#087b45;
+    border:0;
+    border-radius:12px;
+    padding:13px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+</style>
+
+<div id="opayTelegramOverlay" role="dialog" aria-modal="true"
+     aria-labelledby="opayTelegramTitle">
+    <div id="opayTelegramBox">
+        <div style="font-size:38px">🚀💰</div>
+        <h2 id="opayTelegramTitle">
+            JOIN THE OPAY PRO BIG MONEY-MAKING FAMILY ON TELEGRAM!
+        </h2>
+        <p>Looking for opportunities to grow and make money? You're in the right place!</p>
+        <p>Join our Telegram channel today and become part of the family. 🔥</p>
+        <p>👇 Click the link below to join now!</p>
+        <p><strong>Let's grow together!</strong></p>
+
+        <div class="opayTelegramButtons">
+            <button class="opayTelegramCancel" type="button"
+                    onclick="closeOpayTelegram()">Cancel</button>
+            <a class="opayTelegramJoin"
+               href="https://t.me/Nobelvest"
+               target="_blank" rel="noopener noreferrer"
+               onclick="closeOpayTelegram()">Join</a>
+        </div>
+        <button class="opayTelegramOkay" type="button"
+                onclick="closeOpayTelegram()">Okay</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    function showOpayTelegram() {
+        if (!sessionStorage.getItem("opayTelegramAnnouncementSeen")) {
+            document.getElementById("opayTelegramOverlay").style.display = "flex";
+        }
+    }
+
+    window.closeOpayTelegram = function () {
+        document.getElementById("opayTelegramOverlay").style.display = "none";
+        sessionStorage.setItem("opayTelegramAnnouncementSeen", "yes");
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", showOpayTelegram);
+    } else {
+        showOpayTelegram();
+    }
+})();
+</script>
+<!-- END OPAY_TELEGRAM_ANNOUNCEMENT -->
+
+</body>
+</html>

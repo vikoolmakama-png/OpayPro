@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Cable TV Bill</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#172b25}
+.header{background:linear-gradient(135deg,#008b55,#00b978);padding:25px 20px 35px;color:white;border-radius:0 0 25px 25px}
+.back{color:white;text-decoration:none;font-size:15px}
+.header h2{margin:25px 0 5px;font-size:25px}
+.header p{margin:0;opacity:.9}
+.card{background:white;margin:-15px 16px 25px;padding:22px 18px;border-radius:18px;box-shadow:0 5px 20px #153d2410}
+.label{font-weight:bold;font-size:14px;margin:18px 0 10px;display:block}
+.providers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.provider{border:1px solid #dce9e2;border-radius:13px;padding:16px 8px;text-align:center;background:#fff;cursor:pointer;font-weight:bold;color:#344b40}
+.provider input{display:none}
+.provider:has(input:checked){border:2px solid #009c60;background:#eafff4;color:#00834f}
+.icon{font-size:25px;display:block;margin-bottom:7px}
+input[type=text]{width:100%;padding:16px;border:1px solid #d8e4dd;border-radius:11px;font-size:16px;outline:none}
+input[type=text]:focus{border-color:#009c60}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:#009b60;color:white;font-weight:bold;font-size:16px;margin-top:25px}
+.note{font-size:12px;color:#738279;text-align:center;line-height:1.5;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="header">
+<a class="back" href="/dashboard">← Back</a>
+<h2>Pay Cable TV Bill</h2>
+<p>Renew your favourite TV subscription</p>
+</div>
+<form class="card" method="POST" action="/tv">
+<label class="label">Select TV Provider</label>
+<div class="providers">
+<label class="provider"><input type="radio" name="provider" value="DStv" required><span class="icon">📡</span>DStv</label>
+<label class="provider"><input type="radio" name="provider" value="GOtv"><span class="icon">📺</span>GOtv</label>
+<label class="provider"><input type="radio" name="provider" value="StarTimes"><span class="icon">🛰️</span>StarTimes</label>
+<label class="provider"><input type="radio" name="provider" value="Showmax"><span class="icon">🎬</span>Showmax</label>
+</div>
+<label class="label" for="smartcard">Smartcard / IUC Number</label>
+<input id="smartcard" type="text" name="smartcard" inputmode="numeric" pattern="[0-9]{6,15}" minlength="6" maxlength="15" placeholder="Enter Smartcard / IUC Number" required>
+<button type="submit">Continue to Payment →</button>
+<p class="note">Demo interface only. No real TV subscription or payment is processed.</p>
+</form>
+</body>
+</html>

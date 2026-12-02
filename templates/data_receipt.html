@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPay Pro | Data Receipt</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f8f3;color:#183b2b;padding:25px 15px}
+.receipt{max-width:430px;margin:25px auto;background:white;border-radius:20px;padding:25px;box-shadow:0 8px 28px #00552a12}
+.success{text-align:center;color:#009b58;font-size:48px}
+h2{text-align:center;margin:10px 0}
+.sub{text-align:center;color:#82958a;font-size:13px;margin-bottom:25px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #edf2ee;font-size:14px}
+.row span:first-child{color:#82958a}
+.row strong{text-align:right;overflow-wrap:anywhere}
+.amount{text-align:center;font-size:30px;font-weight:800;color:#009b58;padding:22px}
+.note{text-align:center;color:#82958a;font-size:11px;line-height:1.6;margin-top:20px}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions a,.actions button{flex:1;text-align:center;padding:14px;border:0;border-radius:11px;background:#009b58;color:white;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="receipt">
+ <div class="success">✓</div>
+ <h2>Data Demo Successful</h2>
+ <div class="sub">Your simulated data transaction receipt</div>
+ <div class="amount">₦{{ "{:,.2f}".format(transaction.amount|float) }}</div>
+ <div class="row"><span>Network</span><strong>{{ transaction.network }}</strong></div>
+ <div class="row"><span>Phone Number</span><strong>{{ transaction.phone }}</strong></div>
+ <div class="row"><span>Data Bundle</span><strong>{{ transaction.bundle }}</strong></div>
+ <div class="row"><span>Reference</span><strong>{{ transaction.reference }}</strong></div>
+ <div class="row"><span>Status</span><strong>{{ transaction.status }}</strong></div>
+ <div class="row"><span>Date</span><strong>{{ transaction.created_at }}</strong></div>
+ <div class="note">This is a simulated transaction. No real data was purchased or delivered.</div>
+ <div class="actions">
+  <a href="/dashboard">Home</a>
+  <button onclick="window.print()">Print</button>
+ </div>
+</div>
+</body>
+</html>

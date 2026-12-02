@@ -1,0 +1,16 @@
+.env
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+*.zip
+backup/
+*.backup
+*.backup.*
+*.before_*
+*.before-*
+*.before*

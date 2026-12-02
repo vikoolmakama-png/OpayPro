@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPay Pro | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6ff;color:#172b49;font-family:Arial,sans-serif}
+.top{
+ background:linear-gradient(115deg,#071d48,#075bd4,#168aff);
+ color:white;padding:25px 18px 65px;
+ box-shadow:0 8px 30px #075bd433
+}
+.topinner,.container{max-width:1050px;margin:auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:#ffffff22;
+ display:grid;place-items:center;font-size:25px;font-weight:bold}
+.brandname{display:flex;align-items:center;gap:12px}
+.brand h2{font-size:19px;margin:0}
+.brand small{color:#d0e4ff}
+.logout{color:white;text-decoration:none;border:1px solid #ffffff66;
+ padding:10px 15px;border-radius:10px;font-size:13px}
+.heading{margin-top:30px}
+.heading h1{font-size:27px;margin:0 0 8px}
+.heading p{margin:0;color:#d5e8ff;font-size:14px}
+.container{padding:0 16px 35px;margin-top:-38px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:white;padding:19px;border-radius:17px;
+ box-shadow:0 8px 25px #12345b0d}
+.stat span{font-size:12px;color:#71819a}
+.stat h2{font-size:25px;margin:10px 0 0;color:#075bd4}
+.section{display:flex;align-items:center;justify-content:space-between;
+ margin:30px 0 15px;gap:10px}
+.section h2{font-size:20px;margin:0}
+.badge{background:#e1edff;color:#075bd4;padding:8px 12px;
+ border-radius:30px;font-size:12px;font-weight:bold}
+.item{background:white;border:1px solid #e4ecf8;border-radius:17px;
+ padding:20px;margin-bottom:15px;box-shadow:0 7px 25px #12345b08}
+.itemhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item h3{margin:0;font-size:17px}
+.status{padding:7px 11px;border-radius:30px;font-size:11px;font-weight:bold}
+.pending{background:#fff3d9;color:#a66a00}
+.approved{background:#dff8eb;color:#087c45}
+.rejected{background:#ffe4e7;color:#b42332}
+.details{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+ margin:20px 0}
+.detail{background:#f6f9ff;padding:13px;border-radius:11px;min-width:0}
+.detail small{display:block;color:#71819a;font-size:11px;margin-bottom:7px}
+.detail strong{font-size:14px;overflow-wrap:anywhere}
+.credit{color:#07834c}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 16px;color:white;
+ font-size:13px;font-weight:bold;cursor:pointer}
+.approve{background:linear-gradient(100deg,#079b62,#087747);flex:2}
+.reject{background:#e34855;flex:1}
+.empty{text-align:center;background:white;padding:35px 20px;
+ border-radius:17px;color:#71819a}
+.note{font-size:11px;color:#8190a5;text-align:center;margin-top:25px}
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr}
+ .stat{padding:15px}
+ .details{grid-template-columns:1fr 1fr}
+ .brand h2{font-size:16px}
+ .heading h1{font-size:23px}
+ .item{padding:15px}
+ .actions button{width:100%;flex:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="topinner">
+  <div class="brand">
+   <div class="brandname">
+    <div class="logo">O</div>
+    <div>
+     <h2>OPay Pro Admin</h2>
+     <small>Management Portal</small>
+    </div>
+   </div>
+   <a class="logout" href="/admin/logout">↪ Logout</a>
+  </div>
+  <div class="heading">
+   <h1>Admin Dashboard</h1>
+   <p>Manage and review demo deposit activation requests.</p>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+ {% set stats = namespace(pending=0, approved=0, rejected=0) %}
+ {% for item in requests %}
+  {% if item.status == 'PENDING' %}{% set stats.pending = stats.pending + 1 %}
+  {% elif item.status == 'APPROVED' %}{% set stats.approved = stats.approved + 1 %}
+  {% elif item.status == 'REJECTED' %}{% set stats.rejected = stats.rejected + 1 %}
+  {% endif %}
+ {% endfor %}
+
+ <section class="stats">
+  <div class="stat"><span>Pending Requests</span><h2>{{ stats.pending }}</h2></div>
+  <div class="stat"><span>Approved Requests</span><h2>{{ stats.approved }}</h2></div>
+  <div class="stat"><span>Rejected Requests</span><h2>{{ stats.rejected }}</h2></div>
+ </section>
+
+ <div class="section">
+  <h2>Deposit Requests</h2>
+  <span class="badge">{{ requests|length }} Total</span>
+ </div>
+
+ {% for item in requests %}
+ <article class="item">
+  <div class="itemhead">
+   <h3>{{ item.fullname }}</h3>
+   <span class="status {% if item.status == 'PENDING' %}pending{% elif item.status == 'APPROVED' %}approved{% else %}rejected{% endif %}">
+    {{ item.status }}
+   </span>
+  </div>
+
+  <div class="details">
+   <div class="detail"><small>PHONE NUMBER</small><strong>{{ item.phone }}</strong></div>
+   <div class="detail"><small>SENDER NAME</small><strong>{{ item.sender_name }}</strong></div>
+   <div class="detail"><small>DEMO PACKAGE</small><strong>₦{{ "{:,.0f}".format(item.package_amount) }}</strong></div>
+   <div class="detail"><small>DEMO CREDITS</small><strong class="credit">₦{{ "{:,.0f}".format(item.demo_credit) }}</strong></div>
+   <div class="detail" style="grid-column:1/-1"><small>REFERENCE</small><strong>{{ item.reference }}</strong></div>
+  </div>
+
+  {% if item.status == 'PENDING' %}
+  <div class="actions">
+   <form method="POST" action="/admin/deposit/{{ item.id }}/approve" style="flex:2">
+    <button class="approve" type="submit" style="width:100%">✓ Approve & Credit Demo Balance</button>
+   </form>
+   <form method="POST" action="/admin/deposit/{{ item.id }}/reject" style="flex:1">
+    <button class="reject" type="submit" style="width:100%">✕ Reject</button>
+   </form>
+  </div>
+  {% endif %}
+ </article>
+ {% else %}
+ <div class="empty">
+  <div style="font-size:38px">📭</div>
+  <h3>No Deposit Requests Yet</h3>
+  <p>New demo activation requests will appear here.</p>
+ </div>
+ {% endfor %}
+
+ <p class="note">OPay Pro Demo · Admin Management Portal · All credits are simulated demo balances.</p>
+</main>
+</body>
+</html>

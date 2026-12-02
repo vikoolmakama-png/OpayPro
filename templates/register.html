@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OPay Pro Demo - Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+<div class="brand">
+<div class="logo">
+<svg viewBox="0 0 50 50" fill="none">
+<circle cx="25" cy="25" r="17" stroke="white" stroke-width="6"/>
+<path d="M8 24H22" stroke="#103e34" stroke-width="6"/>
+<circle cx="25" cy="25" r="5" fill="#103e34"/>
+</svg>
+</div>
+<div>
+<h2>OPay Pro</h2>
+<p>Beyond Banking · Demo</p>
+</div>
+</div>
+
+<div class="demo-label">DEMO FINANCIAL EXPERIENCE</div>
+
+<h1>Create Account</h1>
+<p class="subtitle">
+Create your OPay Pro demonstration account.
+Your account number will be generated automatically.
+</p>
+
+{% for msg in get_flashed_messages() %}
+<div class="alert">{{msg}}</div>
+{% endfor %}
+
+<form method="POST">
+
+<label>☎ Mobile Phone Number</label>
+<div class="input-wrap">
+<span class="prefix">+234</span>
+<input name="phone" type="tel"
+placeholder="Enter mobile number"
+maxlength="10" inputmode="numeric" required>
+</div>
+
+<label>♙ Full Name / Nickname</label>
+<div class="input-wrap">
+<input name="fullname"
+placeholder="e.g. Oluwaseun Adebayo" required>
+</div>
+
+<label>✉ Email Address</label>
+<div class="input-wrap">
+<input name="email" type="email"
+placeholder="Enter email address" required>
+</div>
+
+<label># Demo Account Number</label>
+<div class="input-wrap">
+<input class="account-number"
+value="Automatically assigned" readonly>
+</div>
+
+<label>♙ Create 6-digit Demo PIN</label>
+<div class="input-wrap">
+<input name="pin" type="password"
+placeholder="Create 6-digit PIN"
+maxlength="6" inputmode="numeric" required>
+</div>
+
+<button type="submit">Complete Registration →</button>
+
+</form>
+
+<div class="bottom">
+Already registered? <a href="/login">Log in here</a>
+</div>
+
+<div class="footer">
+OPay Pro is a fictional demonstration project.<br>
+Not affiliated with OPay, CBN or NDIC.
+</div>
+
+</div>
+</body>
+</html>

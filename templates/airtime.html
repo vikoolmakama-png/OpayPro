@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPay Pro | Buy Airtime</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f8f4;
+    color: #183b2b;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, #008f50, #00c878);
+    padding: 25px 20px 65px;
+    color: white;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 8px 25px rgba(0,160,90,.22);
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin-top: 8px;
+    opacity: .9;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 500px;
+    margin: -42px auto 30px;
+    padding: 0 17px;
+}
+
+.balance-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,80,40,.09);
+    margin-bottom: 20px;
+}
+
+.balance-label {
+    color: #829489;
+    font-size: 13px;
+}
+
+.balance {
+    color: #009b59;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 22px 18px;
+    margin-bottom: 17px;
+    box-shadow: 0 6px 22px rgba(0,70,40,.055);
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.networks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.network input,
+.amount input {
+    display: none;
+}
+
+.network label {
+    display: block;
+    border: 1.5px solid #e4eee8;
+    border-radius: 13px;
+    text-align: center;
+    padding: 14px 3px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #486454;
+    transition: .2s;
+}
+
+.network label span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.network input:checked + label {
+    border-color: #00a85f;
+    background: #e8fff2;
+    color: #008d4e;
+    box-shadow: 0 0 0 2px rgba(0,168,95,.08);
+}
+
+.input {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid #e1ebe4;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    color: #183b2b;
+    background: #fbfdfb;
+}
+
+.input:focus {
+    border-color: #00a85f;
+    box-shadow: 0 0 0 3px rgba(0,168,95,.09);
+}
+
+.amounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.amount label {
+    display: block;
+    text-align: center;
+    padding: 15px 5px;
+    border: 1.5px solid #e3ece6;
+    border-radius: 12px;
+    font-weight: 800;
+    color: #42604d;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.amount input:checked + label {
+    background: #e7fff1;
+    border-color: #00a85f;
+    color: #008d4e;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #009b58, #00c878);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,170,90,.22);
+}
+
+.pay-btn:active {
+    transform: scale(.98);
+}
+
+.notice {
+    text-align: center;
+    color: #84968a;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 18px 5px;
+}
+
+@media(max-width:360px) {
+    .networks { gap: 5px; }
+    .network label { font-size: 10px; }
+    .amounts { gap: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="top">
+        <a href="/dashboard" class="back">‹</a>
+        <div class="brand">OPay Pro</div>
+    </div>
+    <div class="subtitle">Fast, simple airtime purchase</div>
+</header>
+
+<main class="container">
+
+    <section class="balance-card">
+        <div class="balance-label">Available Demo Balance</div>
+        <div class="balance">₦{{ "{:,.2f}".format(balance|default(0)|float) }}</div>
+    </section>
+
+    <form method="POST" action="/airtime/pay">
+
+        <section class="card">
+            <div class="title">Select Network</div>
+
+            <div class="networks">
+
+                <div class="network">
+                    <input type="radio" name="network" id="mtn" value="MTN" required>
+                    <label for="mtn"><span>🟡</span>MTN</label>
+                </div>
+
+                <div class="network">
+                    <input type="radio" name="network" id="airtel" value="Airtel">
+                    <label for="airtel"><span>🔴</span>Airtel</label>
+                </div>
+
+                <div class="network">
+                    <input type="radio" name="network" id="glo" value="Glo">
+                    <label for="glo"><span>🟢</span>Glo</label>
+                </div>
+
+                <div class="network">
+                    <input type="radio" name="network" id="mobile" value="9mobile">
+                    <label for="mobile"><span>🟢</span>9mobile</label>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="title">Phone Number</div>
+            <input
+                class="input"
+                type="tel"
+                name="phone"
+                placeholder="Enter 11-digit phone number"
+                maxlength="11"
+                minlength="11"
+                pattern="0[789][01][0-9]{8}"
+                inputmode="numeric"
+                required
+            >
+        </section>
+
+        <section class="card">
+            <div class="title">Select Airtime Amount</div>
+
+            <div class="amounts">
+
+                <div class="amount">
+                    <input type="radio" name="amount" id="a50" value="50" required>
+                    <label for="a50">₦50</label>
+                </div>
+
+                <div class="amount">
+                    <input type="radio" name="amount" id="a100" value="100">
+                    <label for="a100">₦100</label>
+                </div>
+
+                <div class="amount">
+                    <input type="radio" name="amount" id="a200" value="200">
+                    <label for="a200">₦200</label>
+                </div>
+
+                <div class="amount">
+                    <input type="radio" name="amount" id="a500" value="500">
+                    <label for="a500">₦500</label>
+                </div>
+
+                <div class="amount">
+                    <input type="radio" name="amount" id="a1000" value="1000">
+                    <label for="a1000">₦1,000</label>
+                </div>
+
+                <div class="amount">
+                    <input type="radio" name="amount" id="a2000" value="2000">
+                    <label for="a2000">₦2,000</label>
+                </div>
+
+            </div>
+        </section>
+
+        <button type="submit" class="pay-btn">Continue to Pay →</button>
+
+    </form>
+
+    <div class="notice">
+        🔒 Secure demo transaction experience.<br>
+        This is a simulated OPay Pro demonstration. No real airtime is delivered and no real payment is processed.
+    </div>
+
+</main>
+
+</body>
+</html>

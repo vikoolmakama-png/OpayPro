@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transfer to Bank Account · OPay Pro Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f8;color:#24272b;font-family:Arial,sans-serif}.top{height:76px;background:#fff;display:flex;align-items:center;gap:18px;padding:0 22px;font-size:19px}.top a{color:#34383c;text-decoration:none;font-size:27px}.top span{flex:1}.top small{color:#12a77b;font-size:15px}.wrap{max-width:650px;margin:auto;padding:18px 20px 45px}.demo{background:#f0eaff;color:#7954ca;padding:17px 20px;border-radius:17px;margin:4px 0 22px;font-size:15px}.card{background:#fff;border-radius:22px;padding:27px 25px;margin:18px 0;box-shadow:0 2px 12px #00000005}.card h2{font-size:21px;margin:4px 0 22px}.field{width:100%;border:0;border-bottom:1px solid #e9e9eb;padding:19px 0;font-size:17px;outline:none;background:transparent;color:#26292d}.field::placeholder{color:#b8b8bc}.field:focus{border-color:#18b78c}select.field{color:#999;background:#fff}.status{display:none;margin-top:16px;padding:14px;border-radius:12px;font-size:14px;line-height:1.5}.status.ok{display:block;background:#e9f9f2;color:#087c58}.status.err{display:block;background:#fff0f0;color:#b3261e}.status.wait{display:block;background:#f1f4f3;color:#59645f}.recipient{display:flex;gap:12px;align-items:center;margin-top:15px}.tick{width:42px;height:42px;border-radius:50%;background:#e2f8ef;color:#08a879;display:grid;place-items:center;font-size:22px}.recipient b{display:block}.recipient small{display:block;color:#85898c;margin-top:5px}.next{display:block;width:90%;margin:28px auto 5px;border:0;border-radius:50px;padding:18px;background:#b5ead9;color:white;font-size:17px;font-weight:bold;text-align:center;text-decoration:none;pointer-events:none}.next.ready{background:#08ad7c;pointer-events:auto}.note{text-align:center;color:#8a8d90;font-size:12px;line-height:1.5;margin:17px 8px 0}.foot{color:#999;text-align:center;font-size:11px;margin:22px 0}@media(max-width:400px){.wrap{padding:14px}.card{padding:23px 19px}}
+</style></head>
+<body>
+<header class="top"><a href="/dashboard" aria-label="Back">‹</a><span>Transfer to Bank Account</span><small><a href="/history" style="color:inherit;font-size:15px">History</a></small></header>
+<main class="wrap">
+<div class="demo">✦ &nbsp; DEMO TRANSFER · SIMULATED FUNDS ONLY</div>
+<section class="card">
+<h2>Recipient Account</h2>
+<input class="field" id="account" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="Enter 10 digits Account Number" aria-label="Account number">
+<select class="field" id="bank" aria-label="Select bank"><option value="">Select Bank</option></select>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="recipient" class="recipient" hidden><div class="tick">✓</div><div><b id="accountName"></b><small id="bankName"></small></div></div>
+<button id="next" class="next" type="button" disabled>Next</button>
+<p class="note">Account name is checked using the configured Monnify sandbox service. Continuing only opens a simulated transfer. No real money will be sent.</p>
+</section>
+<div class="foot">OPay Pro is a fictional demo and is not affiliated with OPay.</div>
+</main>
+<script>
+const account=document.getElementById('account'), bank=document.getElementById('bank'), statusBox=document.getElementById('status'), next=document.getElementById('next'), recipient=document.getElementById('recipient');
+let timer=null, lastKey='';
+function showStatus(message,type){statusBox.textContent=message;statusBox.className='status '+type;}
+function resetVerified(){recipient.hidden=true;next.classList.remove('ready');next.disabled=true;lastKey='';}
+async function loadBanks(){try{const r=await fetch('/api/banks');const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not load banks.');data.banks.forEach(item=>{const o=document.createElement('option');o.value=item.code;o.textContent=item.name;bank.appendChild(o);});}catch(e){showStatus(e.message,'err');}}
+async function verify(){const number=account.value.trim(), code=bank.value;resetVerified();if(!number||!code)return;if(!/^\d{10}$/.test(number)){showStatus('Enter a valid 10-digit account number.','err');return;}const key=number+'|'+code;if(key===lastKey)return;showStatus('Verifying account name…','wait');try{const r=await fetch('/api/account-name',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account_number:number,bank_code:code})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Account verification failed.');lastKey=key;document.getElementById('accountName').textContent=data.account_name;document.getElementById('bankName').textContent=(data.bank_name||bank.options[bank.selectedIndex].text)+' · '+(data.account_number||number);recipient.hidden=false;showStatus('Account name verified. You can continue.','ok');next.classList.add('ready');next.disabled=false;}catch(e){showStatus(e.message,'err');}}
+function scheduleVerify(){clearTimeout(timer);resetVerified();if(account.value.length===10&&bank.value)timer=setTimeout(verify,350);}
+
+next.addEventListener('click',()=>{
+    if(!lastKey) return;
+    window.location.href='/transfer/bank/amount';
+});
+account.addEventListener('input',scheduleVerify);bank.addEventListener('change',scheduleVerify);loadBanks();
+</script></body></html>

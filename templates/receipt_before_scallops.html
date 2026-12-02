@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction Receipt</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#f7f7f9;
+    color:#333;
+    font-family:Arial,sans-serif;
+}
+
+.top{
+    height:65px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    gap:18px;
+    font-size:20px;
+}
+
+.top a{
+    color:#555;
+    text-decoration:none;
+    font-size:28px;
+}
+
+main{
+    max-width:680px;
+    margin:22px auto;
+    padding:0 14px 25px;
+}
+
+.receipt{
+    background:#fff;
+    border-radius:18px;
+    padding:35px 30px 30px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 2px 12px #00000005;
+}
+
+.brandrow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:45px;
+}
+
+.brand{
+    font-size:39px;
+    font-weight:900;
+    letter-spacing:-3px;
+    color:#19104f;
+}
+
+.brand i{
+    color:#08b98b;
+    font-style:normal;
+}
+
+.title{
+    font-size:20px;
+    text-align:right;
+}
+
+.amount{
+    text-align:center;
+    color:#08a77a;
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.status{
+    text-align:center;
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.date{
+    text-align:center;
+    color:#999;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+hr{
+    border:0;
+    border-top:1px solid #ddd;
+    margin:18px 0;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin:24px 0;
+    font-size:15px;
+}
+
+.label{
+    color:#888;
+    flex:0 0 38%;
+}
+
+.value{
+    text-align:right;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+    line-height:1.5;
+}
+
+.value small{
+    display:block;
+    font-weight:normal;
+    color:#777;
+    font-size:14px;
+}
+
+.footer{
+    color:#999;
+    font-size:12px;
+    line-height:1.5;
+    margin-top:28px;
+}
+
+.notice{
+    text-align:center;
+    color:#888;
+    font-size:10px;
+    margin-top:12px;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+
+.actions a,.actions button{
+    flex:1;
+    text-align:center;
+    border:0;
+    border-radius:25px;
+    background:#08a77a;
+    color:white;
+    padding:14px 8px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.actions .secondary{
+    background:white;
+    color:#08a77a;
+    border:1px solid #08a77a;
+}
+
+@media(max-width:420px){
+    .top{height:58px;font-size:18px}
+    main{margin:12px auto;padding:0 10px 20px}
+    .receipt{padding:25px 17px 24px;border-radius:15px}
+    .brand{font-size:32px}
+    .title{font-size:16px}
+    .brandrow{margin-bottom:38px}
+    .amount{font-size:33px}
+    .status{font-size:24px}
+    .row{font-size:13px;gap:8px;margin:21px 0}
+    .label{flex-basis:35%}
+    .value small{font-size:12px}
+    .footer{font-size:11px}
+}
+
+@media print{
+    body{background:white}
+    .top,.actions{display:none}
+    main{margin:0;padding:0}
+    .receipt{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+    <a href="/history">‹</a>
+    <span>Share Receipt</span>
+</header>
+
+<main>
+<section class="receipt">
+
+<div class="brandrow">
+    <div class="brand"><i>O</i>Pay</div>
+    <div class="title">Transaction Receipt</div>
+</div>
+
+<div class="amount">
+    ₦{{ '{:,.2f}'.format(transaction.amount) }}
+</div>
+
+<div class="status">Successful</div>
+
+<div class="date">{{ transaction.created_at }}</div>
+
+<hr>
+
+<div class="row">
+    <div class="label">Recipient Details</div>
+    <div class="value">
+        {{ transaction.recipient_name }}
+        <small>
+        {{ 'OPay' if transaction.bank_name == 'OPay' else (transaction.bank_name or 'Bank not supplied') }}
+        | {{ transaction.account_number }}
+        </small>
+    </div>
+</div>
+
+<div class="row">
+    <div class="label">Sender Details</div>
+    <div class="value">
+        {{ transaction.sender_name }}
+        <small>OPay | {{ transaction.sender_phone }}</small>
+    </div>
+</div>
+
+<div class="row">
+    <div class="label">Transaction No.</div>
+    <div class="value">{{ transaction.reference }}</div>
+</div>
+
+<div class="row">
+    <div class="label">Session ID</div>
+    <div class="value">{{ transaction.id }}-{{ transaction.reference }}</div>
+</div>
+
+<hr>
+
+<div class="footer">
+    Thank you for using our platform. This receipt records a simulated transaction and is not confirmation of a real bank payment.
+</div>
+
+<div class="notice">SIMULATED TRANSACTION</div>
+
+</section>
+
+<div class="actions">
+    <a href="/history">History</a>
+    <button onclick="window.print()" class="secondary">
+        Share / Print Receipt
+    </button>
+</div>
+
+</main>
+</body>
+</html>

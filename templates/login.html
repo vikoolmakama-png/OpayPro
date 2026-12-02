@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OPay Pro Demo - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+<div class="brand">
+<div class="logo">
+<svg viewBox="0 0 50 50" fill="none">
+<circle cx="25" cy="25" r="17" stroke="white" stroke-width="6"/>
+<path d="M8 24H22" stroke="#103e34" stroke-width="6"/>
+<circle cx="25" cy="25" r="5" fill="#103e34"/>
+</svg>
+</div>
+<div>
+<h2>OPay Pro</h2>
+<p>Beyond Banking · Demo</p>
+</div>
+</div>
+
+<div class="demo-label">SECURE DEMO LOGIN</div>
+
+<h1>Welcome Back</h1>
+
+<p class="subtitle">
+Enter your registered mobile number and demo PIN to continue.
+</p>
+
+{% for msg in get_flashed_messages() %}
+<div class="alert">{{msg}}</div>
+{% endfor %}
+
+<form method="POST">
+
+<label>☎ Mobile Phone Number</label>
+<div class="input-wrap">
+<span class="prefix">+234</span>
+<input name="phone" type="tel"
+placeholder="Enter mobile number"
+maxlength="10" inputmode="numeric" required>
+</div>
+
+<label>♙ Six-digit Demo PIN</label>
+<div class="input-wrap">
+<input name="pin" type="password"
+placeholder="Enter your demo PIN"
+maxlength="6" inputmode="numeric" required>
+</div>
+
+<button type="submit">LOG IN →</button>
+
+</form>
+
+<div class="bottom">
+Don't have an account? <a href="/register">Sign Up</a>
+</div>
+
+<div class="footer">
+OPay Pro Demo Platform<br>
+Not affiliated with OPay, CBN or NDIC.
+</div>
+
+</div>
+</body>
+</html>
