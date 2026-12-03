@@ -84,7 +84,7 @@ button{border:0;border-radius:10px;padding:13px 16px;color:white;
   </div>
   <div class="heading">
    <h1>Admin Dashboard</h1>
-   <p>Manage and review demo deposit activation requests.</p>
+   <p>Manage and review  deposit activation requests.</p>
   </div>
  </div>
 </header>
@@ -121,15 +121,15 @@ button{border:0;border-radius:10px;padding:13px 16px;color:white;
   <div class="details">
    <div class="detail"><small>PHONE NUMBER</small><strong>{{ item.phone }}</strong></div>
    <div class="detail"><small>SENDER NAME</small><strong>{{ item.sender_name }}</strong></div>
-   <div class="detail"><small>DEMO PACKAGE</small><strong>₦{{ "{:,.0f}".format(item.package_amount) }}</strong></div>
-   <div class="detail"><small>DEMO CREDITS</small><strong class="credit">₦{{ "{:,.0f}".format(item.demo_credit) }}</strong></div>
+   <div class="detail"><small> PACKAGE</small><strong>₦{{ "{:,.0f}".format(item.package_amount) }}</strong></div>
+   <div class="detail"><small> CREDITS</small><strong class="credit">₦{{ "{:,.0f}".format(item._credit) }}</strong></div>
    <div class="detail" style="grid-column:1/-1"><small>REFERENCE</small><strong>{{ item.reference }}</strong></div>
   </div>
 
   {% if item.status == 'PENDING' %}
   <div class="actions">
    <form method="POST" action="/admin/deposit/{{ item.id }}/approve" style="flex:2">
-    <button class="approve" type="submit" style="width:100%">✓ Approve & Credit Demo Balance</button>
+    <button class="approve" type="submit" style="width:100%">✓ Approve & Credit  Balance</button>
    </form>
    <form method="POST" action="/admin/deposit/{{ item.id }}/reject" style="flex:1">
     <button class="reject" type="submit" style="width:100%">✕ Reject</button>
@@ -141,11 +141,11 @@ button{border:0;border-radius:10px;padding:13px 16px;color:white;
  <div class="empty">
   <div style="font-size:38px">📭</div>
   <h3>No Deposit Requests Yet</h3>
-  <p>New demo activation requests will appear here.</p>
+  <p>New  activation requests will appear here.</p>
  </div>
  {% endfor %}
 
- <p class="note">OPay Pro Demo · Admin Management Portal · All credits are simulated demo balances.</p>
+ <p class="note">OPay Pro  · Admin Management Portal · All credits are simulated  balances.</p>
 </main>
 </body>
 </html>

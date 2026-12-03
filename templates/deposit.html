@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087c45">
-<title>Demo Deposit | OPay Pro</title>
+<title> Deposit | OPay Pro</title>
 
 <style>
 *{box-sizing:border-box}
@@ -184,8 +184,8 @@ button:active{transform:scale(.99)}
         <div class="logo">◉ OPay Pro</div>
         <a class="back" href="/dashboard">← Dashboard</a>
     </div>
-    <h1>💳 Demo Wallet Deposit</h1>
-    <p>Activate your demo wallet and unlock more features on OPay Pro.</p>
+    <h1>💳  Wallet Deposit</h1>
+    <p>Activate your  wallet and unlock more features on OPay Pro.</p>
 </header>
 
 <main class="container">
@@ -199,7 +199,7 @@ button:active{transform:scale(.99)}
 <section class="card">
     <div class="balance">
         <div>
-            <small>Available Demo Balance</small>
+            <small>Available  Balance</small>
             <h2>₦{{ "{:,.2f}".format(balance) }}</h2>
         </div>
         <span class="badge">
@@ -209,14 +209,14 @@ button:active{transform:scale(.99)}
 </section>
 
 <section class="card">
-    <h3 class="section-title">🎁 Choose Your Demo Package</h3>
+    <h3 class="section-title">🎁 Choose Your  Package</h3>
 
     <div class="package">
         <div class="package-top">
             <h3>Starter Package</h3>
             <span class="tag">STARTER</span>
         </div>
-        <p>Demo package value</p>
+        <p> package value</p>
         <div class="credit">₦300,000</div>
         <p>₦3,000 package selection</p>
     </div>
@@ -226,7 +226,7 @@ button:active{transform:scale(.99)}
             <h3>Standard Package</h3>
             <span class="tag">STANDARD</span>
         </div>
-        <p>Demo package value</p>
+        <p> package value</p>
         <div class="credit">₦500,000</div>
         <p>₦5,000 package selection</p>
     </div>
@@ -236,14 +236,14 @@ button:active{transform:scale(.99)}
             <h3>Premium Package</h3>
             <span class="tag">POPULAR</span>
         </div>
-        <p>Demo package value</p>
+        <p> package value</p>
         <div class="credit">₦1,000,000</div>
         <p>₦10,000 package selection</p>
     </div>
 </section>
 
 <section class="card">
-    <h3 class="section-title">🏦 Demo Account Information</h3>
+    <h3 class="section-title">🏦  Account Information</h3>
 
     <div class="account">
         <small>ACCOUNT NAME</small>
@@ -261,14 +261,14 @@ button:active{transform:scale(.99)}
     </div>
 
     <div class="notice">
-        🛡️ Demo information only. These packages issue fictional,
-        non-withdrawable demo credits. No real payment is requested,
-        collected or verified by this demonstration system.
+        🛡️  information only. These packages issue fictional,
+        non-withdrawable  credits. No real payment is requested,
+        collected or verified by this nstration system.
     </div>
 </section>
 
 <section class="card">
-    <h3 class="section-title">📝 Submit Demo Deposit Request</h3>
+    <h3 class="section-title">📝 Submit  Deposit Request</h3>
 
     <form method="POST">
         <label>Sender's Name</label>
@@ -280,19 +280,19 @@ button:active{transform:scale(.99)}
             required
         >
 
-        <label>Select Demo Package</label>
+        <label>Select  Package</label>
         <select name="package" required>
             <option value="">Choose a package</option>
-            <option value="3000">₦3,000 — ₦300,000 demo credits</option>
-            <option value="5000">₦5,000 — ₦500,000 demo credits</option>
-            <option value="10000">₦10,000 — ₦1,000,000 demo credits</option>
+            <option value="3000">₦3,000 — ₦300,000  credits</option>
+            <option value="5000">₦5,000 — ₦500,000  credits</option>
+            <option value="10000">₦10,000 — ₦1,000,000  credits</option>
         </select>
 
-        <button type="submit">Submit Demo Deposit Request →</button>
+        <button type="submit">Submit  Deposit Request →</button>
     </form>
 
     <p style="font-size:12px;color:#829087;text-align:center;line-height:1.5">
-        Your request will remain pending until the demo administrator approves it.
+        Your request will remain pending until the  administrator approves it.
     </p>
 </section>
 
@@ -302,7 +302,7 @@ button:active{transform:scale(.99)}
     {% for item in requests %}
     <div class="history-item">
         <div class="balance">
-            <strong>₦{{ "{:,.0f}".format(item.demo_credit) }}</strong>
+            <strong>₦{{ "{:,.0f}".format(item._credit) }}</strong>
             <span class="status">{{ item.status }}</span>
         </div>
         <p>Package: ₦{{ "{:,.0f}".format(item.package_amount) }}</p>
@@ -318,7 +318,7 @@ button:active{transform:scale(.99)}
 </main>
 
 <footer class="footer">
-    OPay Pro Demo · Simulated wallet environment<br>
+    OPay Pro  · Simulated wallet environment<br>
     No real banking transactions are processed.
 </footer>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Transaction History · OPay Pro Demo</title>
+<title>Transaction History · OPay Pro </title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6f8;color:#282b30;font-family:Arial,sans-serif}
@@ -23,7 +23,7 @@ main{max-width:650px;margin:auto;padding:22px 17px}
 <body>
 <header><a href="/dashboard">‹</a><span>Transaction History</span></header>
 <main>
-<div class="tag">DEMO TRANSACTIONS · SIMULATED FUNDS ONLY</div>
+<div class="tag"> TRANSACTIONS ·  ONLY</div>
 {% if transactions %}
   {% for t in transactions %}
   <a class="item" href="{{ '/airtime/receipt/' if t.transaction_type == 'airtime' else '/transfer/success/' }}{{ t.reference }}">

@@ -48,7 +48,7 @@ main{max-width:680px;margin:14px auto;padding:0 18px 25px}
 .amount{text-align:center;color:#08a77a;font-size:36px;font-weight:bold;margin:0 0 12px}
 .status{text-align:center;font-size:25px;margin-bottom:10px}
 .date{text-align:center;color:#999;font-size:14px;margin-bottom:20px}
-.demo{text-align:center;color:#07865e;font-size:10px;font-weight:bold;letter-spacing:.5px;margin:0 0 18px}
+.{text-align:center;color:#07865e;font-size:10px;font-weight:bold;letter-spacing:.5px;margin:0 0 18px}
 hr{border:0;border-top:1px solid #ddd;margin:15px 0}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:19px 0;font-size:14px}
 .label{color:#888;flex:0 0 38%}
@@ -126,12 +126,12 @@ hr{border:0;border-top:1px solid #ddd;margin:15px 0}
 
 <div class="row">
     <div class="label">Transaction No.</div>
-    <div class="value">{{ transaction.reference|replace('DEMO-', '') }}</div>
+    <div class="value">{{ transaction.reference|replace('-', '') }}</div>
 </div>
 
 <div class="row">
     <div class="label">Session ID</div>
-    <div class="value">{{ transaction.id }}-{{ transaction.reference|replace('DEMO-', '') }}</div>
+    <div class="value">{{ transaction.id }}-{{ transaction.reference|replace('-', '') }}</div>
 </div>
 
 <hr>

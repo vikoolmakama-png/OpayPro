@@ -21,12 +21,12 @@ main{max-width:520px;margin:18px auto;padding:0 14px 20px}
 .row span:last-child{text-align:right;font-weight:500;overflow-wrap:anywhere}
 .heading{font-size:19px;font-weight:bold;margin:8px 0 25px}
 hr{border:0;border-top:1px solid #e5e5e5;margin:20px 0}
-.demo-outside{text-align:center;color:#07865e;font-size:12px;font-weight:bold;margin:12px 0 18px}
+.-outside{text-align:center;color:#07865e;font-size:12px;font-weight:bold;margin:12px 0 18px}
 .actions{display:flex;gap:10px;margin-top:18px}
 .actions a,.actions button{flex:1;padding:15px 5px;border:1px solid #08a77a;border-radius:30px;background:#08a77a;color:white;text-align:center;text-decoration:none;font-size:14px}
 .actions a{background:white;color:#08a77a}
 @media(max-height:750px){main{margin:10px auto}.card{padding:18px;margin-bottom:10px}.amount{margin:18px 0;font-size:35px}.row{margin:15px 0}.heading{margin-bottom:18px}}
-@media print{header,.actions,.demo-outside{display:none}body{background:white}main{margin:0 auto}.card{box-shadow:none}}
+@media print{header,.actions,.-outside{display:none}body{background:white}main{margin:0 auto}.card{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -46,13 +46,13 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:20px 0}
  <div class="heading">Transaction Details</div>
  <div class="row"><span>Recipient Mobile</span><span>{{ transaction.phone }}</span></div>
  <div class="row"><span>Transaction Type</span><span>Airtime</span></div>
- <div class="row"><span>Payment Method</span><span>Demo Wallet</span></div>
+ <div class="row"><span>Payment Method</span><span> Wallet</span></div>
  <div class="row"><span>Transaction No.</span><span>{{ transaction.reference }}</span></div>
  <div class="row"><span>Transaction ID</span><span>{{ transaction.id }}</span></div>
  <div class="row"><span>Transaction Date</span><span>{{ transaction.created_at }}</span></div>
 </section>
 
-<div class="demo-outside">DEMO ONLY · No real airtime was purchased or delivered.</div>
+<div class="-outside"> ONLY · No real airtime was purchased or delivered.</div>
 <div class="actions">
  <a href="/history">History</a>
  <button onclick="window.print()">Share / Print Receipt</button>
