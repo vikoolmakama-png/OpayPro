@@ -122,7 +122,7 @@ button{border:0;border-radius:10px;padding:13px 16px;color:white;
    <div class="detail"><small>PHONE NUMBER</small><strong>{{ item.phone }}</strong></div>
    <div class="detail"><small>SENDER NAME</small><strong>{{ item.sender_name }}</strong></div>
    <div class="detail"><small> PACKAGE</small><strong>₦{{ "{:,.0f}".format(item.package_amount) }}</strong></div>
-   <div class="detail"><small> CREDITS</small><strong class="credit">₦{{ "{:,.0f}".format(item._credit) }}</strong></div>
+   <div class="detail"><small> CREDITS</small><strong class="credit">₦{{ "{:,.0f}".format(item.demo_credit) }}</strong></div>
    <div class="detail" style="grid-column:1/-1"><small>REFERENCE</small><strong>{{ item.reference }}</strong></div>
   </div>
 
