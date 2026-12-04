@@ -61,7 +61,7 @@ select:focus,input:focus{border-color:#00a85f}
 
   <button class="pay" type="submit" id="payButton">Pay ₦1,000</button>
  </form>
- <div class="note">Secure demo transaction. This feature simulates betting wallet funding only. No bookmaker account is credited and no real payment is processed.</div>
+ <div class="note">Secure  transaction. This feature simulates betting wallet funding only. No bookmaker account is credited and no real payment is processed.</div>
 </main>
 <script>
 const amountInput=document.getElementById('amount');
@@ -83,7 +83,7 @@ if 'def betting_page():' not in s:
 
 def ensure_betting_table(con):
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_betting_transactions (
+        CREATE TABLE IF NOT EXISTS _betting_transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             bookmaker TEXT NOT NULL,
@@ -103,7 +103,7 @@ def betting_page():
     con = db()
     ensure_betting_table(con)
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     balance = float(user["balance"] or 0) if user else 0
@@ -116,8 +116,8 @@ def betting_page():
 def betting_fund():
     user_id = session["user_id"]
 
-    if not demo_activated(user_id):
-        flash("Please activate your demo account first.")
+    if not _activated(user_id):
+        flash("Please activate your  account first.")
         return redirect("/deposit")
 
     bookmaker = request.form.get("bookmaker", "").strip()
@@ -147,28 +147,28 @@ def betting_fund():
         ensure_betting_table(con)
         con.execute("BEGIN IMMEDIATE")
         updated = con.execute("""
-            UPDATE demo_users SET balance=balance-?
+            UPDATE _users SET balance=balance-?
             WHERE id=? AND balance>=?
         """, (amount, user_id, amount))
 
         if updated.rowcount != 1:
             con.rollback()
-            flash("Insufficient demo balance.")
+            flash("Insufficient  balance.")
             return redirect("/betting")
 
         con.execute("""
-            INSERT INTO demo_betting_transactions
+            INSERT INTO _betting_transactions
             (user_id, bookmaker, account_id, amount, reference, status)
             VALUES (?, ?, ?, ?, ?, 'SUCCESS')
         """, (user_id, bookmaker, account_id, amount, reference))
 
         con.commit()
-        flash("Demo betting wallet transaction completed.")
+        flash(" betting wallet transaction completed.")
         return redirect("/betting")
 
     except Exception:
         con.rollback()
-        app.logger.exception("Demo betting transaction failed")
+        app.logger.exception(" betting transaction failed")
         flash("Transaction failed. Please try again.")
         return redirect("/betting")
     finally:
@@ -200,4 +200,4 @@ if dashboard.exists():
     else:
         print("Betting dashboard button was already linked.")
 
-print("Betting wallet page and demo backend installed.")
+print("Betting wallet page and  backend installed.")

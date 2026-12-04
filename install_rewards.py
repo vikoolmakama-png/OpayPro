@@ -21,7 +21,7 @@ def rewards_page():
 
     con = db()
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_reward_accounts (
+        CREATE TABLE IF NOT EXISTS _reward_accounts (
             user_id INTEGER PRIMARY KEY,
             coins INTEGER NOT NULL DEFAULT 500,
             streak INTEGER NOT NULL DEFAULT 0,
@@ -29,11 +29,11 @@ def rewards_page():
         )
     """)
     con.execute("""
-        INSERT OR IGNORE INTO demo_reward_accounts (user_id, coins, streak)
+        INSERT OR IGNORE INTO _reward_accounts (user_id, coins, streak)
         VALUES (?, 500, 0)
     """, (session["user_id"],))
     account = con.execute("""
-        SELECT * FROM demo_reward_accounts WHERE user_id=?
+        SELECT * FROM _reward_accounts WHERE user_id=?
     """, (session["user_id"],)).fetchone()
 
     today = date.today()
@@ -43,10 +43,10 @@ def rewards_page():
         previous = date.fromisoformat(account["last_claim_date"])
         if not claimed_today and previous != today - timedelta(days=1):
             con.execute("""
-                UPDATE demo_reward_accounts SET streak=0 WHERE user_id=?
+                UPDATE _reward_accounts SET streak=0 WHERE user_id=?
             """, (session["user_id"],))
             account = con.execute("""
-                SELECT * FROM demo_reward_accounts WHERE user_id=?
+                SELECT * FROM _reward_accounts WHERE user_id=?
             """, (session["user_id"],)).fetchone()
 
     con.commit()
@@ -68,7 +68,7 @@ def claim_reward():
 
     con = db()
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_reward_accounts (
+        CREATE TABLE IF NOT EXISTS _reward_accounts (
             user_id INTEGER PRIMARY KEY,
             coins INTEGER NOT NULL DEFAULT 500,
             streak INTEGER NOT NULL DEFAULT 0,
@@ -76,13 +76,13 @@ def claim_reward():
         )
     """)
     con.execute("""
-        INSERT OR IGNORE INTO demo_reward_accounts (user_id, coins, streak)
+        INSERT OR IGNORE INTO _reward_accounts (user_id, coins, streak)
         VALUES (?, 500, 0)
     """, (session["user_id"],))
 
     con.execute("BEGIN IMMEDIATE")
     account = con.execute("""
-        SELECT * FROM demo_reward_accounts WHERE user_id=?
+        SELECT * FROM _reward_accounts WHERE user_id=?
     """, (session["user_id"],)).fetchone()
 
     today = date.today()
@@ -103,7 +103,7 @@ def claim_reward():
     reward = day * 10
 
     con.execute("""
-        UPDATE demo_reward_accounts
+        UPDATE _reward_accounts
         SET coins=coins+?, streak=?, last_claim_date=?
         WHERE user_id=?
     """, (reward, day, today_text, session["user_id"]))
@@ -111,7 +111,7 @@ def claim_reward():
     con.commit()
     con.close()
 
-    flash(f"Congratulations! You received {reward} demo coins.")
+    flash(f"Congratulations! You received {reward}  coins.")
     return redirect("/rewards")
 
 '''
@@ -195,7 +195,7 @@ button:disabled{background:#9eb9aa}
 <div class="coin-card">
 <div class="label">YOUR REWARD BALANCE</div>
 <div class="coin-number">🪙 {{ coins }} Coins</div>
-<small>100 Coins = ₦100 Demo Cashback</small>
+<small>100 Coins = ₦100  Cashback</small>
 </div>
 
 <div class="section">Daily Check-In</div>
@@ -223,18 +223,18 @@ Day {{ n }}<strong>+{{ n*10 }}</strong>
 <div class="card">
 <div class="task">
 <div class="task-icon">📱</div>
-<div class="task-info"><h3>Recharge Airtime</h3><p>Get 6% instant cashback (demo offer)</p></div>
+<div class="task-info"><h3>Recharge Airtime</h3><p>Get 6% instant cashback ( offer)</p></div>
 <a class="go" href="/airtime">Go</a>
 </div>
 </div>
 <div class="card">
 <div class="task">
 <div class="task-icon">🏦</div>
-<div class="task-info"><h3>Transfer to other banks</h3><p>Zero transfer fees + bonus (demo offer)</p></div>
+<div class="task-info"><h3>Transfer to other banks</h3><p>Zero transfer fees + bonus ( offer)</p></div>
 <a class="go" href="/transfer/bank">Free</a>
 </div>
 </div>
-<div class="notice">OPay Pro demonstration only. Coins and cashback have no real monetary value and cannot be withdrawn or redeemed for real money.</div>
+<div class="notice">OPay Pro nstration only. Coins and cashback have no real monetary value and cannot be withdrawn or redeemed for real money.</div>
 </main>
 </body>
 </html>''')

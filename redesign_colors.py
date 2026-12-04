@@ -36,8 +36,8 @@ header h3 {
     color: #20d985 !important;
 }
 
-/* Demo label */
-.demo-label {
+/*  label */
+.-label {
     background: #10251a !important;
     color: #38e99a !important;
     border: 1px solid #1d7045;

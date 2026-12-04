@@ -43,7 +43,7 @@ body{background:#f1f8f3;color:#173c2b}
 
 <main class="container">
  <section class="balance">
-  <small>Available Demo Balance</small>
+  <small>Available  Balance</small>
   <h2>₦{{ "{:,.2f}".format(balance|default(0)|float) }}</h2>
  </section>
 
@@ -80,7 +80,7 @@ body{background:#f1f8f3;color:#173c2b}
   <button class="pay" type="submit" id="payButton">Buy Data</button>
  </form>
 
- <div class="note">🔒 Simulated demo transaction only. No real data bundle is purchased or delivered and no real payment is processed.</div>
+ <div class="note">🔒 Simulated  transaction only. No real data bundle is purchased or delivered and no real payment is processed.</div>
 </main>
 
 <script>
@@ -104,7 +104,7 @@ if 'def data_page():' not in s:
 
 def ensure_data_table(con):
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_data_transactions (
+        CREATE TABLE IF NOT EXISTS _data_transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             network TEXT NOT NULL,
@@ -125,7 +125,7 @@ def data_page():
     con = db()
     ensure_data_table(con)
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     balance = float(user["balance"] or 0) if user else 0
@@ -138,8 +138,8 @@ def data_page():
 def data_buy():
     user_id = session["user_id"]
 
-    if not demo_activated(user_id):
-        flash("Please activate your demo account first.")
+    if not _activated(user_id):
+        flash("Please activate your  account first.")
         return redirect("/deposit")
 
     network = request.form.get("network", "").strip()
@@ -177,17 +177,17 @@ def data_buy():
         con.execute("BEGIN IMMEDIATE")
 
         updated = con.execute("""
-            UPDATE demo_users SET balance=balance-?
+            UPDATE _users SET balance=balance-?
             WHERE id=? AND balance>=?
         """, (amount, user_id, amount))
 
         if updated.rowcount != 1:
             con.rollback()
-            flash("Insufficient demo balance.")
+            flash("Insufficient  balance.")
             return redirect("/data")
 
         con.execute("""
-            INSERT INTO demo_data_transactions
+            INSERT INTO _data_transactions
             (user_id, network, phone, bundle, amount, reference, status)
             VALUES (?, ?, ?, ?, ?, ?, 'SUCCESS')
         """, (user_id, network, phone, bundle, amount, reference))
@@ -197,8 +197,8 @@ def data_buy():
 
     except Exception:
         con.rollback()
-        app.logger.exception("Demo data transaction failed")
-        flash("Data demo transaction failed. Please try again.")
+        app.logger.exception(" data transaction failed")
+        flash("Data  transaction failed. Please try again.")
         return redirect("/data")
     finally:
         con.close()
@@ -210,7 +210,7 @@ def data_receipt(reference):
     con = db()
     ensure_data_table(con)
     transaction = con.execute("""
-        SELECT * FROM demo_data_transactions
+        SELECT * FROM _data_transactions
         WHERE reference=? AND user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()
@@ -253,7 +253,7 @@ h2{text-align:center;margin:10px 0}
 <body>
 <div class="receipt">
  <div class="success">✓</div>
- <h2>Data Demo Successful</h2>
+ <h2>Data  Successful</h2>
  <div class="sub">Your simulated data transaction receipt</div>
  <div class="amount">₦{{ "{:,.2f}".format(transaction.amount|float) }}</div>
  <div class="row"><span>Network</span><strong>{{ transaction.network }}</strong></div>
@@ -287,4 +287,4 @@ if 'href="/data"' not in d:
         raise SystemExit("Data tile not found. Backend installed; dashboard unchanged.")
     dashboard.write_text(d.replace(old, new, 1))
 
-print("Data page, bundles, demo payment and receipt installed.")
+print("Data page, bundles,  payment and receipt installed.")

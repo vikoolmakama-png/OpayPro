@@ -15,8 +15,8 @@ def transfer_success(reference):
         SELECT t.*, u.fullname AS sender_name,
                u.phone AS sender_phone,
                u.account_number AS sender_account
-        FROM demo_transactions t
-        JOIN demo_users u ON u.id = t.user_id
+        FROM _transactions t
+        JOIN _users u ON u.id = t.user_id
         WHERE t.reference=? AND t.user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()
@@ -35,7 +35,7 @@ def transfer_success(reference):
 def history():
     con = db()
     transactions = con.execute("""
-        SELECT * FROM demo_transactions
+        SELECT * FROM _transactions
         WHERE user_id=?
         ORDER BY created_at DESC, id DESC
     """, (session["user_id"],)).fetchall()
@@ -61,7 +61,7 @@ Path("templates/transfer_success.html").write_text(r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo Transaction Receipt</title>
+<title> Transaction Receipt</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5f8;color:#303238;font-family:Arial,sans-serif}
@@ -69,7 +69,7 @@ body{margin:0;background:#f5f5f8;color:#303238;font-family:Arial,sans-serif}
 .top a{color:#555;text-decoration:none;font-size:27px}
 main{max-width:650px;margin:25px auto;padding:0 18px 35px}
 .receipt{background:#fff;border-radius:18px;padding:35px 30px 45px;position:relative;overflow:hidden;box-shadow:0 2px 12px #00000008}
-.receipt:before{content:"OPAY PRO DEMO  •  OPAY PRO DEMO  •  OPAY PRO DEMO";position:absolute;top:48%;left:-10%;width:120%;text-align:center;font-size:27px;font-weight:bold;color:#08ad7c;opacity:.045;transform:rotate(-25deg);pointer-events:none;white-space:nowrap}
+.receipt:before{content:"OPAY PRO   •  OPAY PRO   •  OPAY PRO ";position:absolute;top:48%;left:-10%;width:120%;text-align:center;font-size:27px;font-weight:bold;color:#08ad7c;opacity:.045;transform:rotate(-25deg);pointer-events:none;white-space:nowrap}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:45px}
 .brand{font-size:36px;font-weight:900;letter-spacing:-2px;color:#19104f}
 .brand i{font-style:normal;color:#08ad7c}
@@ -78,7 +78,7 @@ main{max-width:650px;margin:25px auto;padding:0 18px 35px}
 .amount{text-align:center;color:#08a77a;font-size:36px;font-weight:bold;margin:0 0 12px}
 .status{text-align:center;font-size:25px;margin-bottom:10px}
 .date{text-align:center;color:#999;font-size:14px;margin-bottom:24px}
-.demo{text-align:center;color:#07865e;font-size:11px;font-weight:bold;letter-spacing:1px;margin:0 0 25px}
+.{text-align:center;color:#07865e;font-size:11px;font-weight:bold;letter-spacing:1px;margin:0 0 25px}
 hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:23px 0;font-size:15px}
 .label{color:#888;flex:0 0 38%}
@@ -97,14 +97,14 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 <main>
 <section class="receipt">
 <div class="brandrow">
-<div class="brand"><i>O</i>Pay<small>PRO DEMO</small></div>
+<div class="brand"><i>O</i>Pay<small>PRO </small></div>
 <div class="title">Transaction Receipt</div>
 </div>
 
 <div class="amount">₦{{ '{:,.2f}'.format(transaction.amount) }}</div>
 <div class="status">Successful</div>
 <div class="date">{{ transaction.created_at }}</div>
-<div class="demo">SIMULATED DEMO TRANSACTION · NOT A BANK PAYMENT</div>
+<div class="">SIMULATED  TRANSACTION · NOT A BANK PAYMENT</div>
 <hr>
 
 <div class="row">
@@ -114,12 +114,12 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 
 <div class="row">
 <div class="label">Sender Details</div>
-<div class="value">{{ transaction.sender_name }}<small>OPay Pro Demo | {{ transaction.sender_phone }}</small></div>
+<div class="value">{{ transaction.sender_name }}<small>OPay Pro  | {{ transaction.sender_phone }}</small></div>
 </div>
 
 <div class="row">
 <div class="label">Transaction Type</div>
-<div class="value">Demo Bank Transfer</div>
+<div class="value"> Bank Transfer</div>
 </div>
 
 <div class="row">
@@ -134,7 +134,7 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 
 <hr>
 <div class="footer">
-Thank you for using OPay Pro Demo. This receipt confirms a simulated transaction recorded in this demonstration app. It is not an official OPay receipt, bank confirmation or proof of payment. No real money was sent.
+Thank you for using OPay Pro . This receipt confirms a simulated transaction recorded in this nstration app. It is not an official OPay receipt, bank confirmation or proof of payment. No real money was sent.
 </div>
 </section>
 
@@ -153,7 +153,7 @@ Path("templates/history.html").write_text(r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Transaction History · OPay Pro Demo</title>
+<title>Transaction History · OPay Pro </title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6f8;color:#282b30;font-family:Arial,sans-serif}
@@ -173,7 +173,7 @@ main{max-width:650px;margin:auto;padding:22px 17px}
 <body>
 <header><a href="/dashboard">‹</a><span>Transaction History</span></header>
 <main>
-<div class="tag">DEMO TRANSACTIONS · SIMULATED FUNDS ONLY</div>
+<div class="tag"> TRANSACTIONS · SIMULATED FUNDS ONLY</div>
 {% if transactions %}
   {% for t in transactions %}
   <a class="item" href="/transfer/success/{{ t.reference }}">

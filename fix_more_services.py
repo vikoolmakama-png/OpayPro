@@ -79,7 +79,7 @@ body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#18352a}
 <div class="service" onclick="comingSoon('Gift Cards')"><div class="icon">🎁</div><div class="name">Gift Cards</div></div>
 <div class="service" onclick="comingSoon('Insurance')"><div class="icon">🛡️</div><div class="name">Insurance</div></div>
 </div>
-<div class="notice"><strong>OPay Pro Demo</strong><br>These services are currently for demonstration. Their payment systems are not yet connected.</div>
+<div class="notice"><strong>OPay Pro </strong><br>These services are currently for nstration. Their payment systems are not yet connected.</div>
 </main>
 <script>
 function comingSoon(name){

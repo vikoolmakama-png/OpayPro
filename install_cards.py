@@ -87,7 +87,7 @@ body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#18352a}
 .card-number{font-size:20px;letter-spacing:2px;margin:12px 0 20px}
 .card-bottom{display:flex;justify-content:space-between;gap:10px;font-size:12px;text-transform:uppercase}
 .card-bottom strong{display:block;font-size:13px;margin-top:6px}
-.demo-tag{font-size:10px;background:#ffffff25;padding:6px 9px;border-radius:20px}
+.-tag{font-size:10px;background:#ffffff25;padding:6px 9px;border-radius:20px}
 .section-title{font-size:17px;font-weight:bold;margin:24px 0 13px}
 .panel{background:white;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 15px #00000008}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:15px}
@@ -108,14 +108,14 @@ body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#18352a}
 <header class="header">
 <a href="/dashboard" class="back">← Back to Dashboard</a>
 <h2>Card Management</h2>
-<p>Manage your OPay Pro demo card.</p>
+<p>Manage your OPay Pro  card.</p>
 </header>
 
 <main class="container">
 <div class="bank-card">
 <div class="card-top">
 <span>OPay</span>
-<span class="demo-tag">DEMO CARD</span>
+<span class="-tag"> CARD</span>
 </div>
 <div class="chip">▦</div>
 <div class="card-number" id="cardNumber">•••• •••• •••• 8912</div>
@@ -131,7 +131,7 @@ body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#18352a}
 <div><div class="label">Card Number</div><div class="value">•••• •••• •••• 8912</div></div>
 <div><div class="label">CVV</div><div class="value" id="cvv">•••</div></div>
 <div><div class="label">Expiry Date</div><div class="value">08/29</div></div>
-<div><div class="label">Card Type</div><div class="value">OPay Demo</div></div>
+<div><div class="label">Card Type</div><div class="value">OPay </div></div>
 </div>
 <div class="action">
 <strong>Show Details</strong>
@@ -155,7 +155,7 @@ body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#18352a}
 </div>
 
 <div class="note">
-OPay Pro demonstration only. This is not a real bank card. No real card number, CVV or payment functionality is provided. Physical card ordering is not connected.
+OPay Pro nstration only. This is not a real bank card. No real card number, CVV or payment functionality is provided. Physical card ordering is not connected.
 </div>
 </main>
 
@@ -168,7 +168,7 @@ function showDetails(){
     document.getElementById("cardNumber").textContent =
         revealed ? "•••• •••• •••• 8912" : "•••• •••• •••• 8912";
     document.getElementById("cvv").textContent = "•••";
-    alert("Demo card details remain masked. No real card credentials are available.");
+    alert(" card details remain masked. No real card credentials are available.");
 }
 
 function toggleFreeze(){
@@ -177,11 +177,11 @@ function toggleFreeze(){
         frozen ? "Card Frozen" : "Freeze Card";
     document.getElementById("freezeButton").textContent =
         frozen ? "Unfreeze" : "Freeze";
-    alert(frozen ? "Demo card frozen." : "Demo card unfrozen.");
+    alert(frozen ? " card frozen." : " card unfrozen.");
 }
 
 function orderCard(){
-    alert("Physical Verve card ordering is not connected in this demo.");
+    alert("Physical Verve card ordering is not connected in this .");
 }
 </script>
 </body>

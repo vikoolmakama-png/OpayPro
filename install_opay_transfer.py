@@ -36,13 +36,13 @@ if 'def transfer_opay():' not in code:
 @app.route("/transfer/opay", methods=["GET", "POST"])
 @login_required
 def transfer_opay():
-    if not demo_activated(session["user_id"]):
-        flash("Activate your demo wallet with an approved demo deposit first.")
+    if not _activated(session["user_id"]):
+        flash("Activate your  wallet with an approved  deposit first.")
         return redirect("/deposit")
 
     con = db()
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
 
@@ -75,17 +75,17 @@ def transfer_opay():
                 con.execute("BEGIN IMMEDIATE")
 
                 result = con.execute(
-                    """UPDATE demo_users
+                    """UPDATE _users
                        SET balance = balance - ?
                        WHERE id = ? AND balance >= ?""",
                     (amount, session["user_id"], amount)
                 )
 
                 if result.rowcount != 1:
-                    raise ValueError("Insufficient demo wallet balance.")
+                    raise ValueError("Insufficient  wallet balance.")
 
                 con.execute("""
-                    INSERT INTO demo_transactions
+                    INSERT INTO _transactions
                     (user_id, recipient_name, account_number,
                      bank_name, amount, remark, reference)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -105,11 +105,11 @@ def transfer_opay():
 
             except Exception:
                 con.rollback()
-                app.logger.exception("OPay demo transfer error")
-                flash("OPay demo transfer failed. Please try again.")
+                app.logger.exception("OPay  transfer error")
+                flash("OPay  transfer failed. Please try again.")
 
         user = con.execute(
-            "SELECT balance FROM demo_users WHERE id=?",
+            "SELECT balance FROM _users WHERE id=?",
             (session["user_id"],)
         ).fetchone()
         balance = float(user["balance"] or 0)
@@ -127,8 +127,8 @@ receipt_html = receipt_html.replace(
     "{{ 'OPay Account' if transaction.bank_name == 'OPay' else (transaction.bank_name or 'Bank not supplied') }} | {{ transaction.account_number }}"
 )
 receipt_html = receipt_html.replace(
-    "Demo Bank Transfer",
-    "{{ 'OPay Wallet Transfer' if transaction.bank_name == 'OPay' else 'Demo Bank Transfer' }}"
+    " Bank Transfer",
+    "{{ 'OPay Wallet Transfer' if transaction.bank_name == 'OPay' else ' Bank Transfer' }}"
 )
 
 app.write_text(code)
@@ -140,7 +140,7 @@ page = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Transfer to OPay · OPay Pro Demo</title>
+<title>Transfer to OPay · OPay Pro </title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f6f6f8;color:#25282c;font-family:Arial,sans-serif}
@@ -149,7 +149,7 @@ body{margin:0;background:#f6f6f8;color:#25282c;font-family:Arial,sans-serif}
 .top span{flex:1}
 .top small a{font-size:15px;color:#08a77a}
 .wrap{max-width:650px;margin:auto;padding:20px}
-.demo{background:#e8f8f1;color:#087d59;padding:16px 19px;border-radius:15px;margin:4px 0 20px;font-size:13px;font-weight:bold}
+.{background:#e8f8f1;color:#087d59;padding:16px 19px;border-radius:15px;margin:4px 0 20px;font-size:13px;font-weight:bold}
 .card{background:#fff;border-radius:22px;padding:25px;margin-bottom:18px;box-shadow:0 2px 12px #00000005}
 .card h2{font-size:20px;margin:3px 0 20px}
 .field{width:100%;border:0;border-bottom:1px solid #e5e5e8;padding:19px 0;font-size:16px;outline:none;background:transparent;color:#25282c}
@@ -174,7 +174,7 @@ body{margin:0;background:#f6f6f8;color:#25282c;font-family:Arial,sans-serif}
 <small><a href="/history">History</a></small>
 </header>
 <main class="wrap">
-<div class="demo">✦ &nbsp; OPay WALLET TRANSFER · DEMO ONLY</div>
+<div class="">✦ &nbsp; OPay WALLET TRANSFER ·  ONLY</div>
 {% for msg in get_flashed_messages() %}
 <div class="flash">{{ msg }}</div>
 {% endfor %}
@@ -200,7 +200,7 @@ min="100" max="5000000" step="0.01" placeholder="100.00" required>
 <button type="button" onclick="setAmount(5000)">₦5,000</button>
 <button type="button" onclick="setAmount(10000)">₦10,000</button>
 </div>
-<div class="balance">Available demo balance: ₦{{ '{:,.2f}'.format(balance) }}</div>
+<div class="balance">Available  balance: ₦{{ '{:,.2f}'.format(balance) }}</div>
 </section>
 <section class="card">
 <h2>Payment Remark</h2>
@@ -208,7 +208,7 @@ min="100" max="5000000" step="0.01" placeholder="100.00" required>
 <button class="confirm" type="submit">Confirm OPay Payment</button>
 </section>
 </form>
-<p class="note">This is a fictional OPay Pro demonstration. Recipient details are entered manually and are not verified against OPay. Confirming records a simulated transfer and deducts demo funds only. No real OPay wallet is credited and no real money is sent.</p>
+<p class="note">This is a fictional OPay Pro nstration. Recipient details are entered manually and are not verified against OPay. Confirming records a simulated transfer and deducts  funds only. No real OPay wallet is credited and no real money is sent.</p>
 </main>
 <script>
 function setAmount(n){document.getElementById('amount').value=n;}
@@ -218,7 +218,7 @@ function confirmPayment(){
   alert('Enter an amount between ₦100 and ₦5,000,000.');
   return false;
  }
- return confirm('DEMO PAYMENT ONLY: No real money will be sent. Continue?');
+ return confirm(' PAYMENT ONLY: No real money will be sent. Continue?');
 }
 </script>
 </body>

@@ -31,7 +31,7 @@ if 'def cards_page():' not in app:
 def cards_page():
     con = db()
     user = con.execute(
-        "SELECT fullname FROM demo_users WHERE id=?",
+        "SELECT fullname FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     con.close()
@@ -54,7 +54,7 @@ template = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Cards - OPay Pro Demo</title>
+<title>My Cards - OPay Pro </title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f7f5;font-family:Arial,sans-serif;color:#18352c}
@@ -83,7 +83,7 @@ button{border:0;border-radius:11px;padding:13px 15px;font-weight:bold;cursor:poi
 <header class="header">
 <a href="/dashboard">← Back to Home</a>
 <h2>My Cards</h2>
-<div>Manage your demo card</div>
+<div>Manage your  card</div>
 </header>
 
 <main class="container">
@@ -111,14 +111,14 @@ button{border:0;border-radius:11px;padding:13px 15px;font-weight:bold;cursor:poi
 </section>
 
 <div class="notice">
-Demo card only. This is not a real bank card. The displayed details are fictional; no real card can be used for payments or withdrawals. Physical card ordering is not connected to a delivery service.
+ card only. This is not a real bank card. The displayed details are fictional; no real card can be used for payments or withdrawals. Physical card ordering is not connected to a delivery service.
 </div>
 </main>
 
 <script>
 let frozen = false;
 function showDetails(){
- alert("Demo card details only. Full card number and real CVV are not available.");
+ alert(" card details only. Full card number and real CVV are not available.");
 }
 function freezeCard(){
  frozen = !frozen;
@@ -126,7 +126,7 @@ function freezeCard(){
  document.getElementById("freezeButton").textContent = frozen ? "Unfreeze Card" : "Freeze Card";
 }
 function orderCard(){
- alert("Physical card ordering is a demo feature and no card will be delivered.");
+ alert("Physical card ordering is a  feature and no card will be delivered.");
 }
 </script>
 </body>
@@ -139,4 +139,4 @@ app_path.write_text(app)
 print("SUCCESS: Cards page created.")
 print("SUCCESS: Cards navigation connected.")
 print("SUCCESS: Registered account name will appear on the card.")
-print("SUCCESS: Demo card management is ready.")
+print("SUCCESS:  card management is ready.")

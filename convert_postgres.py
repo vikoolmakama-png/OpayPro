@@ -55,8 +55,8 @@ source = source.replace("BEGIN IMMEDIATE", "BEGIN")
 
 # Convert SQLite insert-ignore syntax
 source = re.sub(
-    r"INSERT OR IGNORE INTO demo_reward_accounts",
-    "INSERT INTO demo_reward_accounts",
+    r"INSERT OR IGNORE INTO _reward_accounts",
+    "INSERT INTO _reward_accounts",
     source
 )
 

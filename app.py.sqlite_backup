@@ -11,7 +11,7 @@ from functools import wraps
 load_dotenv(override=True)
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "opaypro-demo-secret")
+app.secret_key = os.environ.get("SECRET_KEY", "opaypro--secret")
 
 DB = "opaypro.db"
 
@@ -24,7 +24,7 @@ def init_db():
     con = db()
 
     con.execute("""
-    CREATE TABLE IF NOT EXISTS demo_users(
+    CREATE TABLE IF NOT EXISTS _users(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         fullname TEXT NOT NULL,
         phone TEXT UNIQUE NOT NULL,
@@ -38,7 +38,7 @@ def init_db():
 
 
     con.execute("""
-    CREATE TABLE IF NOT EXISTS demo_transactions(
+    CREATE TABLE IF NOT EXISTS _transactions(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL,
         recipient_name TEXT NOT NULL,
@@ -54,12 +54,12 @@ def init_db():
 
 
     con.execute("""
-    CREATE TABLE IF NOT EXISTS demo_deposit_requests(
+    CREATE TABLE IF NOT EXISTS _deposit_requests(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL,
         sender_name TEXT NOT NULL,
         package_amount INTEGER NOT NULL,
-        demo_credit INTEGER NOT NULL,
+        _credit INTEGER NOT NULL,
         reference TEXT UNIQUE NOT NULL,
         status TEXT DEFAULT 'PENDING',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -71,10 +71,10 @@ def init_db():
     con.close()
 
 
-def demo_activated(user_id):
+def _activated(user_id):
     con = db()
     row = con.execute("""
-        SELECT id FROM demo_deposit_requests
+        SELECT id FROM _deposit_requests
         WHERE user_id=? AND status='APPROVED'
         LIMIT 1
     """, (user_id,)).fetchone()
@@ -113,7 +113,7 @@ def register():
             return redirect("/register")
 
         if not pin.isdigit() or len(pin) != 6:
-            flash("Your demo PIN must contain 6 digits.")
+            flash("Your  PIN must contain 6 digits.")
             return redirect("/register")
 
         con = db()
@@ -122,7 +122,7 @@ def register():
             account_number = str(secrets.randbelow(9000000000) + 1000000000)
 
             con.execute("""
-            INSERT INTO demo_users
+            INSERT INTO _users
             (fullname,phone,email,account_number,pin,balance)
             VALUES(?,?,?,?,?,0)
             """,(
@@ -155,7 +155,7 @@ def login():
         con = db()
 
         user = con.execute(
-            "SELECT * FROM demo_users WHERE phone=?",
+            "SELECT * FROM _users WHERE phone=?",
             (phone,)
         ).fetchone()
 
@@ -165,7 +165,7 @@ def login():
             session["user_id"] = user["id"]
             return redirect("/dashboard")
 
-        flash("Incorrect phone number or demo PIN.")
+        flash("Incorrect phone number or  PIN.")
 
     return render_template("login.html")
 
@@ -176,7 +176,7 @@ def dashboard():
     con = db()
 
     user = con.execute(
-        "SELECT * FROM demo_users WHERE id=?",
+        "SELECT * FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
 
@@ -216,8 +216,8 @@ def monnify_token():
 @app.route("/transfer/bank")
 @login_required
 def transfer_bank():
-    if not demo_activated(session["user_id"]):
-        flash("Activate your demo wallet with an approved demo deposit first.")
+    if not _activated(session["user_id"]):
+        flash("Activate your  wallet with an approved  deposit first.")
         return redirect("/deposit")
     return render_template("transfer_bank.html")
 
@@ -225,8 +225,8 @@ def transfer_bank():
 @app.route("/api/banks")
 @login_required
 def api_banks():
-    if not demo_activated(session["user_id"]):
-        return {"error": "Your demo wallet is not activated."}, 403
+    if not _activated(session["user_id"]):
+        return {"error": "Your  wallet is not activated."}, 403
     try:
         token = monnify_token()
 
@@ -262,8 +262,8 @@ def api_banks():
 @app.route("/api/account-name", methods=["POST"])
 @login_required
 def account_name():
-    if not demo_activated(session["user_id"]):
-        return {"error": "Your demo wallet is not activated."}, 403
+    if not _activated(session["user_id"]):
+        return {"error": "Your  wallet is not activated."}, 403
     body = request.get_json(silent=True) or {}
 
     account = str(body.get("account_number", "")).strip()
@@ -325,9 +325,9 @@ def account_name():
 @app.route("/transfer/bank/amount", methods=["GET", "POST"])
 @login_required
 def transfer_amount():
-    if not demo_activated(session["user_id"]):
+    if not _activated(session["user_id"]):
         session.pop("transfer_recipient", None)
-        flash("Your demo wallet must be activated before transfers.")
+        flash("Your  wallet must be activated before transfers.")
         return redirect("/deposit")
     recipient = session.get("transfer_recipient")
 
@@ -337,7 +337,7 @@ def transfer_amount():
 
     con = db()
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
 
@@ -359,25 +359,25 @@ def transfer_amount():
         if not 100 <= amount <= 5000000:
             flash("Enter an amount between ₦100 and ₦5,000,000.")
         elif amount > balance:
-            flash("Insufficient demo wallet balance.")
+            flash("Insufficient  wallet balance.")
         else:
-            reference = "DEMO-" + secrets.token_hex(8).upper()
+            reference = "-" + secrets.token_hex(8).upper()
 
             try:
                 con.execute("BEGIN IMMEDIATE")
 
                 result = con.execute(
-                    """UPDATE demo_users
+                    """UPDATE _users
                        SET balance = balance - ?
                        WHERE id = ? AND balance >= ?""",
                     (amount, session["user_id"], amount)
                 )
 
                 if result.rowcount != 1:
-                    raise ValueError("Insufficient demo balance.")
+                    raise ValueError("Insufficient  balance.")
 
                 con.execute("""
-                    INSERT INTO demo_transactions
+                    INSERT INTO _transactions
                     (user_id, recipient_name, account_number,
                      bank_name, amount, remark, reference)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -398,11 +398,11 @@ def transfer_amount():
 
             except Exception:
                 con.rollback()
-                app.logger.exception("Demo transfer error")
-                flash("Demo transfer failed. Please try again.")
+                app.logger.exception(" transfer error")
+                flash(" transfer failed. Please try again.")
 
         user = con.execute(
-            "SELECT balance FROM demo_users WHERE id=?",
+            "SELECT balance FROM _users WHERE id=?",
             (session["user_id"],)
         ).fetchone()
         balance = float(user["balance"] or 0)
@@ -420,13 +420,13 @@ def transfer_amount():
 @app.route("/transfer/opay", methods=["GET", "POST"])
 @login_required
 def transfer_opay():
-    if not demo_activated(session["user_id"]):
-        flash("Activate your demo wallet with an approved demo deposit first.")
+    if not _activated(session["user_id"]):
+        flash("Activate your  wallet with an approved  deposit first.")
         return redirect("/deposit")
 
     con = db()
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
 
@@ -459,17 +459,17 @@ def transfer_opay():
                 con.execute("BEGIN IMMEDIATE")
 
                 result = con.execute(
-                    """UPDATE demo_users
+                    """UPDATE _users
                        SET balance = balance - ?
                        WHERE id = ? AND balance >= ?""",
                     (amount, session["user_id"], amount)
                 )
 
                 if result.rowcount != 1:
-                    raise ValueError("Insufficient demo wallet balance.")
+                    raise ValueError("Insufficient  wallet balance.")
 
                 con.execute("""
-                    INSERT INTO demo_transactions
+                    INSERT INTO _transactions
                     (user_id, recipient_name, account_number,
                      bank_name, amount, remark, reference)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -489,11 +489,11 @@ def transfer_opay():
 
             except Exception:
                 con.rollback()
-                app.logger.exception("OPay demo transfer error")
-                flash("OPay demo transfer failed. Please try again.")
+                app.logger.exception("OPay  transfer error")
+                flash("OPay  transfer failed. Please try again.")
 
         user = con.execute(
-            "SELECT balance FROM demo_users WHERE id=?",
+            "SELECT balance FROM _users WHERE id=?",
             (session["user_id"],)
         ).fetchone()
         balance = float(user["balance"] or 0)
@@ -510,8 +510,8 @@ def transfer_success(reference):
         SELECT t.*, u.fullname AS sender_name,
                u.phone AS sender_phone,
                u.account_number AS sender_account
-        FROM demo_transactions t
-        JOIN demo_users u ON u.id = t.user_id
+        FROM _transactions t
+        JOIN _users u ON u.id = t.user_id
         WHERE t.reference=? AND t.user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()
@@ -530,7 +530,7 @@ def transfer_success(reference):
 
 def ensure_airtime_table(con):
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_airtime_transactions (
+        CREATE TABLE IF NOT EXISTS _airtime_transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             network TEXT NOT NULL,
@@ -550,7 +550,7 @@ def airtime_page():
     con = db()
     ensure_airtime_table(con)
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     balance = float(user["balance"] or 0) if user else 0
@@ -565,8 +565,8 @@ def airtime_pay():
 
     user_id = session["user_id"]
 
-    if not demo_activated(user_id):
-        flash("Please activate your demo account before purchasing airtime.")
+    if not _activated(user_id):
+        flash("Please activate your  account before purchasing airtime.")
         return redirect("/deposit")
 
     network = request.form.get("network", "").strip()
@@ -596,7 +596,7 @@ def airtime_pay():
         con.execute("BEGIN IMMEDIATE")
 
         updated = con.execute("""
-            UPDATE demo_users
+            UPDATE _users
             SET balance = balance - ?
             WHERE id = ? AND balance >= ?
         """, (amount, user_id, amount))
@@ -604,11 +604,11 @@ def airtime_pay():
         if updated.rowcount != 1:
             con.rollback()
             con.close()
-            flash("Insufficient demo balance.")
+            flash("Insufficient  balance.")
             return redirect("/airtime")
 
         con.execute("""
-            INSERT INTO demo_airtime_transactions
+            INSERT INTO _airtime_transactions
             (user_id, network, phone, amount, reference, status)
             VALUES (?, ?, ?, ?, ?, 'SUCCESS')
         """, (user_id, network, phone, amount, reference))
@@ -618,8 +618,8 @@ def airtime_pay():
 
     except Exception:
         con.rollback()
-        app.logger.exception("Airtime demo transaction failed")
-        flash("Airtime demo transaction failed. Please try again.")
+        app.logger.exception("Airtime  transaction failed")
+        flash("Airtime  transaction failed. Please try again.")
         return redirect("/airtime")
     finally:
         con.close()
@@ -631,7 +631,7 @@ def airtime_receipt(reference):
     con = db()
     ensure_airtime_table(con)
     transaction = con.execute("""
-        SELECT * FROM demo_airtime_transactions
+        SELECT * FROM _airtime_transactions
         WHERE reference=? AND user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()
@@ -649,7 +649,7 @@ def airtime_receipt(reference):
 
 def ensure_betting_table(con):
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_betting_transactions (
+        CREATE TABLE IF NOT EXISTS _betting_transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             bookmaker TEXT NOT NULL,
@@ -669,7 +669,7 @@ def betting_page():
     con = db()
     ensure_betting_table(con)
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     balance = float(user["balance"] or 0) if user else 0
@@ -682,8 +682,8 @@ def betting_page():
 def betting_fund():
     user_id = session["user_id"]
 
-    if not demo_activated(user_id):
-        flash("Please activate your demo account first.")
+    if not _activated(user_id):
+        flash("Please activate your  account first.")
         return redirect("/deposit")
 
     bookmaker = request.form.get("bookmaker", "").strip()
@@ -713,28 +713,28 @@ def betting_fund():
         ensure_betting_table(con)
         con.execute("BEGIN IMMEDIATE")
         updated = con.execute("""
-            UPDATE demo_users SET balance=balance-?
+            UPDATE _users SET balance=balance-?
             WHERE id=? AND balance>=?
         """, (amount, user_id, amount))
 
         if updated.rowcount != 1:
             con.rollback()
-            flash("Insufficient demo balance.")
+            flash("Insufficient  balance.")
             return redirect("/betting")
 
         con.execute("""
-            INSERT INTO demo_betting_transactions
+            INSERT INTO _betting_transactions
             (user_id, bookmaker, account_id, amount, reference, status)
             VALUES (?, ?, ?, ?, ?, 'SUCCESS')
         """, (user_id, bookmaker, account_id, amount, reference))
 
         con.commit()
-        flash("Demo betting wallet transaction completed.")
+        flash(" betting wallet transaction completed.")
         return redirect("/betting")
 
     except Exception:
         con.rollback()
-        app.logger.exception("Demo betting transaction failed")
+        app.logger.exception(" betting transaction failed")
         flash("Transaction failed. Please try again.")
         return redirect("/betting")
     finally:
@@ -745,7 +745,7 @@ def betting_fund():
 
 def ensure_data_table(con):
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_data_transactions (
+        CREATE TABLE IF NOT EXISTS _data_transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             network TEXT NOT NULL,
@@ -766,7 +766,7 @@ def data_page():
     con = db()
     ensure_data_table(con)
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     balance = float(user["balance"] or 0) if user else 0
@@ -779,8 +779,8 @@ def data_page():
 def data_buy():
     user_id = session["user_id"]
 
-    if not demo_activated(user_id):
-        flash("Please activate your demo account first.")
+    if not _activated(user_id):
+        flash("Please activate your  account first.")
         return redirect("/deposit")
 
     network = request.form.get("network", "").strip()
@@ -818,17 +818,17 @@ def data_buy():
         con.execute("BEGIN IMMEDIATE")
 
         updated = con.execute("""
-            UPDATE demo_users SET balance=balance-?
+            UPDATE _users SET balance=balance-?
             WHERE id=? AND balance>=?
         """, (amount, user_id, amount))
 
         if updated.rowcount != 1:
             con.rollback()
-            flash("Insufficient demo balance.")
+            flash("Insufficient  balance.")
             return redirect("/data")
 
         con.execute("""
-            INSERT INTO demo_data_transactions
+            INSERT INTO _data_transactions
             (user_id, network, phone, bundle, amount, reference, status)
             VALUES (?, ?, ?, ?, ?, ?, 'SUCCESS')
         """, (user_id, network, phone, bundle, amount, reference))
@@ -838,8 +838,8 @@ def data_buy():
 
     except Exception:
         con.rollback()
-        app.logger.exception("Demo data transaction failed")
-        flash("Data demo transaction failed. Please try again.")
+        app.logger.exception(" data transaction failed")
+        flash("Data  transaction failed. Please try again.")
         return redirect("/data")
     finally:
         con.close()
@@ -851,7 +851,7 @@ def data_receipt(reference):
     con = db()
     ensure_data_table(con)
     transaction = con.execute("""
-        SELECT * FROM demo_data_transactions
+        SELECT * FROM _data_transactions
         WHERE reference=? AND user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()
@@ -910,7 +910,7 @@ def rewards_page():
 
     con = db()
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_reward_accounts (
+        CREATE TABLE IF NOT EXISTS _reward_accounts (
             user_id INTEGER PRIMARY KEY,
             coins INTEGER NOT NULL DEFAULT 500,
             streak INTEGER NOT NULL DEFAULT 0,
@@ -918,11 +918,11 @@ def rewards_page():
         )
     """)
     con.execute("""
-        INSERT OR IGNORE INTO demo_reward_accounts (user_id, coins, streak)
+        INSERT OR IGNORE INTO _reward_accounts (user_id, coins, streak)
         VALUES (?, 500, 0)
     """, (session["user_id"],))
     account = con.execute("""
-        SELECT * FROM demo_reward_accounts WHERE user_id=?
+        SELECT * FROM _reward_accounts WHERE user_id=?
     """, (session["user_id"],)).fetchone()
 
     today = date.today()
@@ -932,10 +932,10 @@ def rewards_page():
         previous = date.fromisoformat(account["last_claim_date"])
         if not claimed_today and previous != today - timedelta(days=1):
             con.execute("""
-                UPDATE demo_reward_accounts SET streak=0 WHERE user_id=?
+                UPDATE _reward_accounts SET streak=0 WHERE user_id=?
             """, (session["user_id"],))
             account = con.execute("""
-                SELECT * FROM demo_reward_accounts WHERE user_id=?
+                SELECT * FROM _reward_accounts WHERE user_id=?
             """, (session["user_id"],)).fetchone()
 
     con.commit()
@@ -957,7 +957,7 @@ def claim_reward():
 
     con = db()
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_reward_accounts (
+        CREATE TABLE IF NOT EXISTS _reward_accounts (
             user_id INTEGER PRIMARY KEY,
             coins INTEGER NOT NULL DEFAULT 500,
             streak INTEGER NOT NULL DEFAULT 0,
@@ -965,13 +965,13 @@ def claim_reward():
         )
     """)
     con.execute("""
-        INSERT OR IGNORE INTO demo_reward_accounts (user_id, coins, streak)
+        INSERT OR IGNORE INTO _reward_accounts (user_id, coins, streak)
         VALUES (?, 500, 0)
     """, (session["user_id"],))
 
     con.execute("BEGIN IMMEDIATE")
     account = con.execute("""
-        SELECT * FROM demo_reward_accounts WHERE user_id=?
+        SELECT * FROM _reward_accounts WHERE user_id=?
     """, (session["user_id"],)).fetchone()
 
     today = date.today()
@@ -992,7 +992,7 @@ def claim_reward():
     reward = day * 10
 
     con.execute("""
-        UPDATE demo_reward_accounts
+        UPDATE _reward_accounts
         SET coins=coins+?, streak=?, last_claim_date=?
         WHERE user_id=?
     """, (reward, day, today_text, session["user_id"]))
@@ -1000,7 +1000,7 @@ def claim_reward():
     con.commit()
     con.close()
 
-    flash(f"Congratulations! You received {reward} demo coins.")
+    flash(f"Congratulations! You received {reward}  coins.")
     return redirect("/rewards")
 
 
@@ -1011,7 +1011,7 @@ def claim_reward():
 def cards_page():
     con = db()
     user = con.execute(
-        "SELECT fullname FROM demo_users WHERE id=?",
+        "SELECT fullname FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     con.close()
@@ -1029,14 +1029,14 @@ def history():
             SELECT id, recipient_name, bank_name, account_number,
                    amount, reference, created_at,
                    'bank' AS transaction_type
-            FROM demo_transactions WHERE user_id=?
+            FROM _transactions WHERE user_id=?
 
             UNION ALL
 
             SELECT id, network AS recipient_name, 'Airtime' AS bank_name,
                    phone AS account_number, amount, reference, created_at,
                    'airtime' AS transaction_type
-            FROM demo_airtime_transactions WHERE user_id=?
+            FROM _airtime_transactions WHERE user_id=?
         )
         ORDER BY created_at DESC, id DESC
     """, (session["user_id"], session["user_id"])).fetchall()
@@ -1057,29 +1057,29 @@ def deposit():
             package = 0
 
         if not sender or package not in packages:
-            flash("Please enter your sender name and select a valid demo package.")
+            flash("Please enter your sender name and select a valid  package.")
             return redirect("/deposit")
 
         reference = "DDEP-" + secrets.token_hex(6).upper()
         con = db()
         con.execute("""
-            INSERT INTO demo_deposit_requests
-            (user_id, sender_name, package_amount, demo_credit, reference)
+            INSERT INTO _deposit_requests
+            (user_id, sender_name, package_amount, _credit, reference)
             VALUES (?, ?, ?, ?, ?)
         """, (session["user_id"], sender, package, packages[package], reference))
         con.commit()
         con.close()
 
-        flash("Demo deposit request submitted. Waiting for admin approval.")
+        flash(" deposit request submitted. Waiting for admin approval.")
         return redirect("/deposit")
 
     con = db()
     requests_list = con.execute("""
-        SELECT * FROM demo_deposit_requests
+        SELECT * FROM _deposit_requests
         WHERE user_id=? ORDER BY id DESC
     """, (session["user_id"],)).fetchall()
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     con.close()
@@ -1088,19 +1088,19 @@ def deposit():
         "deposit.html",
         requests=requests_list,
         balance=user["balance"] if user else 0,
-        activated=demo_activated(session["user_id"])
+        activated=_activated(session["user_id"])
     )
 
 
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
-    if not session.get("demo_admin"):
+    if not session.get("_admin"):
         if request.method == "POST":
             password = request.form.get("password", "")
             if secrets.compare_digest(
-                password, os.getenv("DEMO_ADMIN_PASSWORD", "")
-            ) and os.getenv("DEMO_ADMIN_PASSWORD"):
-                session["demo_admin"] = True
+                password, os.getenv("_ADMIN_PASSWORD", "")
+            ) and os.getenv("_ADMIN_PASSWORD"):
+                session["_admin"] = True
                 return redirect("/admin")
             flash("Incorrect admin password.")
         return render_template("admin_login.html")
@@ -1108,8 +1108,8 @@ def admin():
     con = db()
     requests_list = con.execute("""
         SELECT d.*, u.fullname, u.phone, u.email
-        FROM demo_deposit_requests d
-        JOIN demo_users u ON u.id=d.user_id
+        FROM _deposit_requests d
+        JOIN _users u ON u.id=d.user_id
         ORDER BY CASE d.status WHEN 'PENDING' THEN 0 ELSE 1 END, d.id DESC
     """).fetchall()
     con.close()
@@ -1118,7 +1118,7 @@ def admin():
 
 @app.route("/admin/deposit/<int:deposit_id>/<action>", methods=["POST"])
 def admin_deposit_action(deposit_id, action):
-    if not session.get("demo_admin"):
+    if not session.get("_admin"):
         return redirect("/admin")
 
     if action not in ("approve", "reject"):
@@ -1128,7 +1128,7 @@ def admin_deposit_action(deposit_id, action):
     try:
         con.execute("BEGIN IMMEDIATE")
         item = con.execute("""
-            SELECT * FROM demo_deposit_requests
+            SELECT * FROM _deposit_requests
             WHERE id=? AND status='PENDING'
         """, (deposit_id,)).fetchone()
 
@@ -1136,21 +1136,21 @@ def admin_deposit_action(deposit_id, action):
             flash("This request has already been processed.")
         elif action == "approve":
             con.execute("""
-                UPDATE demo_users SET balance=balance+?
+                UPDATE _users SET balance=balance+?
                 WHERE id=?
-            """, (item["demo_credit"], item["user_id"]))
+            """, (item["_credit"], item["user_id"]))
             con.execute("""
-                UPDATE demo_deposit_requests
+                UPDATE _deposit_requests
                 SET status='APPROVED', approved_at=CURRENT_TIMESTAMP
                 WHERE id=? AND status='PENDING'
             """, (deposit_id,))
-            flash("Demo deposit approved and demo balance credited.")
+            flash(" deposit approved and  balance credited.")
         else:
             con.execute("""
-                UPDATE demo_deposit_requests SET status='REJECTED'
+                UPDATE _deposit_requests SET status='REJECTED'
                 WHERE id=? AND status='PENDING'
             """, (deposit_id,))
-            flash("Demo deposit request rejected.")
+            flash(" deposit request rejected.")
 
         con.commit()
     except Exception:
@@ -1165,7 +1165,7 @@ def admin_deposit_action(deposit_id, action):
 
 @app.route("/admin/logout")
 def admin_logout():
-    session.pop("demo_admin", None)
+    session.pop("_admin", None)
     return redirect("/admin")
 
 

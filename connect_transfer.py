@@ -13,11 +13,11 @@ Path("backup/app.py.before_transfer").write_text(app)
 Path("backup/transfer_bank.html.before_transfer").write_text(bank)
 
 # Add transaction database table
-if "CREATE TABLE IF NOT EXISTS demo_transactions" not in app:
+if "CREATE TABLE IF NOT EXISTS _transactions" not in app:
     marker = "    con.commit()\n    con.close()"
     table = '''
     con.execute("""
-    CREATE TABLE IF NOT EXISTS demo_transactions(
+    CREATE TABLE IF NOT EXISTS _transactions(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL,
         recipient_name TEXT NOT NULL,
@@ -74,7 +74,7 @@ def transfer_amount():
 
     con = db()
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
 
@@ -96,25 +96,25 @@ def transfer_amount():
         if not 100 <= amount <= 5000000:
             flash("Enter an amount between ₦100 and ₦5,000,000.")
         elif amount > balance:
-            flash("Insufficient demo wallet balance.")
+            flash("Insufficient  wallet balance.")
         else:
-            reference = "DEMO-" + secrets.token_hex(8).upper()
+            reference = "-" + secrets.token_hex(8).upper()
 
             try:
                 con.execute("BEGIN IMMEDIATE")
 
                 result = con.execute(
-                    """UPDATE demo_users
+                    """UPDATE _users
                        SET balance = balance - ?
                        WHERE id = ? AND balance >= ?""",
                     (amount, session["user_id"], amount)
                 )
 
                 if result.rowcount != 1:
-                    raise ValueError("Insufficient demo balance.")
+                    raise ValueError("Insufficient  balance.")
 
                 con.execute("""
-                    INSERT INTO demo_transactions
+                    INSERT INTO _transactions
                     (user_id, recipient_name, account_number,
                      bank_name, amount, remark, reference)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -135,11 +135,11 @@ def transfer_amount():
 
             except Exception:
                 con.rollback()
-                app.logger.exception("Demo transfer error")
-                flash("Demo transfer failed. Please try again.")
+                app.logger.exception(" transfer error")
+                flash(" transfer failed. Please try again.")
 
         user = con.execute(
-            "SELECT balance FROM demo_users WHERE id=?",
+            "SELECT balance FROM _users WHERE id=?",
             (session["user_id"],)
         ).fetchone()
         balance = float(user["balance"] or 0)
@@ -158,7 +158,7 @@ def transfer_amount():
 def transfer_success(reference):
     con = db()
     transaction = con.execute("""
-        SELECT * FROM demo_transactions
+        SELECT * FROM _transactions
         WHERE reference=? AND user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()
@@ -202,7 +202,7 @@ success_path.write_text("""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo Transfer Successful</title>
+<title> Transfer Successful</title>
 <style>
 body{margin:0;background:#f5f6f8;font-family:Arial,sans-serif;color:#25282c}
 main{max-width:500px;margin:50px auto;padding:20px}
@@ -216,7 +216,7 @@ a{display:block;background:#08ad7c;color:white;padding:16px;border-radius:30px;t
 <body>
 <main><div class="card">
 <div class="tick">✓</div>
-<h2>Demo Transfer Successful</h2>
+<h2> Transfer Successful</h2>
 <p>Recipient: {{ transaction.recipient_name }}</p>
 <p>Account: {{ transaction.account_number }}</p>
 <p>Bank: {{ transaction.bank_name }}</p>

@@ -8,7 +8,7 @@ if 'def airtime_page():' not in s:
 
 def ensure_airtime_table(con):
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_airtime_transactions (
+        CREATE TABLE IF NOT EXISTS _airtime_transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             network TEXT NOT NULL,
@@ -28,7 +28,7 @@ def airtime_page():
     con = db()
     ensure_airtime_table(con)
     user = con.execute(
-        "SELECT balance FROM demo_users WHERE id=?",
+        "SELECT balance FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     balance = float(user["balance"] or 0) if user else 0
@@ -43,8 +43,8 @@ def airtime_pay():
 
     user_id = session["user_id"]
 
-    if not demo_activated(user_id):
-        flash("Please activate your demo account before purchasing airtime.")
+    if not _activated(user_id):
+        flash("Please activate your  account before purchasing airtime.")
         return redirect("/deposit")
 
     network = request.form.get("network", "").strip()
@@ -74,7 +74,7 @@ def airtime_pay():
         con.execute("BEGIN IMMEDIATE")
 
         updated = con.execute("""
-            UPDATE demo_users
+            UPDATE _users
             SET balance = balance - ?
             WHERE id = ? AND balance >= ?
         """, (amount, user_id, amount))
@@ -82,11 +82,11 @@ def airtime_pay():
         if updated.rowcount != 1:
             con.rollback()
             con.close()
-            flash("Insufficient demo balance.")
+            flash("Insufficient  balance.")
             return redirect("/airtime")
 
         con.execute("""
-            INSERT INTO demo_airtime_transactions
+            INSERT INTO _airtime_transactions
             (user_id, network, phone, amount, reference, status)
             VALUES (?, ?, ?, ?, ?, 'SUCCESS')
         """, (user_id, network, phone, amount, reference))
@@ -96,8 +96,8 @@ def airtime_pay():
 
     except Exception:
         con.rollback()
-        app.logger.exception("Airtime demo transaction failed")
-        flash("Airtime demo transaction failed. Please try again.")
+        app.logger.exception("Airtime  transaction failed")
+        flash("Airtime  transaction failed. Please try again.")
         return redirect("/airtime")
     finally:
         con.close()
@@ -109,7 +109,7 @@ def airtime_receipt(reference):
     con = db()
     ensure_airtime_table(con)
     transaction = con.execute("""
-        SELECT * FROM demo_airtime_transactions
+        SELECT * FROM _airtime_transactions
         WHERE reference=? AND user_id=?
     """, (reference, session["user_id"])).fetchone()
     con.close()

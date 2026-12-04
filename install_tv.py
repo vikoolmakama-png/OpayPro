@@ -107,7 +107,7 @@ button{width:100%;padding:16px;border:0;border-radius:12px;background:#009b60;co
 <label class="label" for="smartcard">Smartcard / IUC Number</label>
 <input id="smartcard" type="text" name="smartcard" inputmode="numeric" pattern="[0-9]{6,15}" minlength="6" maxlength="15" placeholder="Enter Smartcard / IUC Number" required>
 <button type="submit">Continue to Payment →</button>
-<p class="note">Demo interface only. No real TV subscription or payment is processed.</p>
+<p class="note"> interface only. No real TV subscription or payment is processed.</p>
 </form>
 </body>
 </html>''')
@@ -133,8 +133,8 @@ small{color:#78877e;line-height:1.5}
 <main>
 <div class="row"><span>Provider</span><strong>{{ provider }}</strong></div>
 <div class="row"><span>Smartcard / IUC</span><strong>{{ smartcard }}</strong></div>
-<p><small>This is a demonstration. Subscription packages, prices and actual payment processing have not been connected.</small></p>
-<button type="button" onclick="alert('Demo only: TV payment processing is not connected yet.')">Continue</button>
+<p><small>This is a nstration. Subscription packages, prices and actual payment processing have not been connected.</small></p>
+<button type="button" onclick="alert(' only: TV payment processing is not connected yet.')">Continue</button>
 <a href="/tv">← Go Back</a>
 </main>
 </body>

@@ -32,7 +32,7 @@ if "def rewards_page():" not in app:
 def rewards_page():
     con = db()
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_reward_accounts (
+        CREATE TABLE IF NOT EXISTS _reward_accounts (
             user_id INTEGER PRIMARY KEY,
             coins INTEGER NOT NULL DEFAULT 500,
             streak INTEGER NOT NULL DEFAULT 0,
@@ -40,11 +40,11 @@ def rewards_page():
         )
     """)
     con.execute("""
-        INSERT OR IGNORE INTO demo_reward_accounts (user_id, coins, streak)
+        INSERT OR IGNORE INTO _reward_accounts (user_id, coins, streak)
         VALUES (?, 500, 0)
     """, (session["user_id"],))
     reward = con.execute(
-        "SELECT * FROM demo_reward_accounts WHERE user_id=?",
+        "SELECT * FROM _reward_accounts WHERE user_id=?",
         (session["user_id"],)
     ).fetchone()
     con.close()
@@ -68,7 +68,7 @@ def rewards_claim():
 
     con = db()
     con.execute("""
-        CREATE TABLE IF NOT EXISTS demo_reward_accounts (
+        CREATE TABLE IF NOT EXISTS _reward_accounts (
             user_id INTEGER PRIMARY KEY,
             coins INTEGER NOT NULL DEFAULT 500,
             streak INTEGER NOT NULL DEFAULT 0,
@@ -76,12 +76,12 @@ def rewards_claim():
         )
     """)
     con.execute("""
-        INSERT OR IGNORE INTO demo_reward_accounts (user_id, coins, streak)
+        INSERT OR IGNORE INTO _reward_accounts (user_id, coins, streak)
         VALUES (?, 500, 0)
     """, (session["user_id"],))
 
     reward = con.execute(
-        "SELECT * FROM demo_reward_accounts WHERE user_id=?",
+        "SELECT * FROM _reward_accounts WHERE user_id=?",
         (session["user_id"],)
     ).fetchone()
 
@@ -101,7 +101,7 @@ def rewards_claim():
     coins_earned = streak * 10
 
     con.execute("""
-        UPDATE demo_reward_accounts
+        UPDATE _reward_accounts
         SET coins = coins + ?, streak = ?, last_claim_date = ?
         WHERE user_id = ?
     """, (coins_earned, streak, today_text, session["user_id"]))
@@ -109,7 +109,7 @@ def rewards_claim():
     con.commit()
     con.close()
 
-    flash(f"Congratulations! You earned {coins_earned} demo coins.")
+    flash(f"Congratulations! You earned {coins_earned}  coins.")
     return redirect("/rewards")
 
 '''
@@ -128,7 +128,7 @@ template = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rewards - OPay Pro Demo</title>
+<title>Rewards - OPay Pro </title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f7f4;font-family:Arial,sans-serif;color:#18372b}
@@ -156,7 +156,7 @@ button:disabled{background:#a9b8af}
 <header>
 <a href="/dashboard">← Back to Home</a>
 <h2>🎁 Rewards</h2>
-<div>Earn coins and enjoy demo rewards</div>
+<div>Earn coins and enjoy  rewards</div>
 </header>
 <main>
 {% with messages = get_flashed_messages() %}
@@ -168,7 +168,7 @@ button:disabled{background:#a9b8af}
 <section class="balance">
 <div>⭐ YOUR REWARD COINS</div>
 <h1>{{ coins }} Coins</h1>
-<div>100 Coins = ₦100 demo cashback value</div>
+<div>100 Coins = ₦100  cashback value</div>
 </section>
 
 <section class="card">
@@ -191,18 +191,18 @@ button:disabled{background:#a9b8af}
 <h3>💸 Earn Cashback Tasks</h3>
 <div class="task">
 <strong>📱 Recharge Airtime</strong>
-<div class="muted">Get 6% instant demo cashback.</div>
+<div class="muted">Get 6% instant  cashback.</div>
 <a class="go" href="/airtime">Go</a>
 </div>
 <div class="task">
 <strong>🏦 Transfer to Other Banks</strong>
-<div class="muted">Explore demo transfers and zero-fee rewards.</div>
+<div class="muted">Explore  transfers and zero-fee rewards.</div>
 <a class="go" href="/transfer/bank">Free</a>
 </div>
 </section>
 
 <div class="notice">
-Demo rewards only. Coins and cashback have no real monetary value and cannot be withdrawn or exchanged for real money.
+ rewards only. Coins and cashback have no real monetary value and cannot be withdrawn or exchanged for real money.
 </div>
 </main>
 </body>

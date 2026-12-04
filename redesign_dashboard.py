@@ -113,7 +113,7 @@ h2{font-size:24px;margin:0 0 20px}
 
 <header class="header">
  <div class="logo"><span>O</span>Pay Pro
-  <small>DEMO WALLET</small>
+  <small> WALLET</small>
  </div>
  <a href="#me" class="avatar">👤</a>
 </header>
@@ -122,7 +122,7 @@ h2{font-size:24px;margin:0 0 20px}
 <h2>{{ user.fullname }}</h2>
 
 <section class="balance-card">
- <div class="balance-label">💚 Total Demo Wallet Balance</div>
+ <div class="balance-label">💚 Total  Wallet Balance</div>
  <div class="balance">₦{{ '{:,.2f}'.format(user.balance or 0) }}</div>
  <div class="balance-label">Your simulated wallet balance</div>
  <div class="balance-actions">
@@ -140,32 +140,32 @@ h2{font-size:24px;margin:0 0 20px}
 <a href="#rewards" class="action-card reward">
  <div class="icon">🎁</div>
  <h4>Rewards</h4>
- <p>Discover rewards and demo bonuses.</p>
+ <p>Discover rewards and  bonuses.</p>
 </a>
 
 <a href="/transfer/bank" class="action-card transfer">
  <div class="icon">💳</div>
  <h4>Transfer</h4>
- <p>Verify a bank account and make a demo transfer.</p>
+ <p>Verify a bank account and make a  transfer.</p>
 </a>
 
 <a href="/history" class="action-card history">
  <div class="icon">📜</div>
  <h4>Transactions</h4>
- <p>View your approved demo transactions and receipts.</p>
+ <p>View your approved  transactions and receipts.</p>
 </a>
 
 <a href="#me" class="action-card account">
  <div class="icon">👤</div>
  <h4>My Account</h4>
- <p>View your demo account information.</p>
+ <p>View your  account information.</p>
 </a>
 
 </div>
 
 <section class="wide" id="rewards">
  <h3>🎁 Rewards Centre</h3>
- <p>Your rewards area is ready for future demo reward features.</p>
+ <p>Your rewards area is ready for future  reward features.</p>
  <span class="reward-badge">✨ REWARDS COMING SOON</span>
 </section>
 
@@ -178,7 +178,7 @@ h2{font-size:24px;margin:0 0 20px}
 </section>
 
 <div class="footer">
- OPay Pro Demo · Simulated wallet only · No real money transfers
+ OPay Pro  · Simulated wallet only · No real money transfers
 </div>
 
 </div>

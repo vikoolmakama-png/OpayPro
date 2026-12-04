@@ -90,8 +90,8 @@ body{margin:0;background:#f2f7f5;font-family:Arial,sans-serif;color:#18352a}
 </div>
 
 <div class="notice">
-<strong>OPay Pro Demo</strong><br>
-These services are displayed for demonstration. Their payment and fulfilment systems have not yet been connected.
+<strong>OPay Pro </strong><br>
+These services are displayed for nstration. Their payment and fulfilment systems have not yet been connected.
 </div>
 </main>
 

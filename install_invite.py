@@ -43,7 +43,7 @@ page = r'''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08a77a">
-<title>Invite Friends & Earn · OPay Pro Demo</title>
+<title>Invite Friends & Earn · OPay Pro </title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7f6;color:#242a28;font-family:Arial,sans-serif}
@@ -83,7 +83,7 @@ body{margin:0;background:#f4f7f6;color:#242a28;font-family:Arial,sans-serif}
 </section>
 
 <section class="reward">
-<small>YOUR DEMO REFERRAL REWARD</small>
+<small>YOUR  REFERRAL REWARD</small>
 <h2>₦5,600</h2>
 <p><b>Earn ₦5,600 Per Friend</b><br>
 Invite your contacts to sign up on OPay. You get ₦5,600 cash bonus when they add ₦1,000.</p>
@@ -103,14 +103,14 @@ Invite your contacts to sign up on OPay. You get ₦5,600 cash bonus when they a
 <h3>How It Works</h3>
 <div class="step"><span class="number">1</span><span>Copy your referral link.</span></div>
 <div class="step"><span class="number">2</span><span>Share it with friends and contacts.</span></div>
-<div class="step"><span class="number">3</span><span>In this demo, the advertised ₦5,600 reward is illustrative only.</span></div>
+<div class="step"><span class="number">3</span><span>In this , the advertised ₦5,600 reward is illustrative only.</span></div>
 </section>
 
 <p class="disclaimer">
-DEMO FEATURE ONLY. This is not an official OPay referral programme.
+ FEATURE ONLY. This is not an official OPay referral programme.
 The referral text is an example and does not track registrations.
 No real ₦5,600 reward or payment is issued.
-OPay Pro Demo is a fictional demonstration platform.
+OPay Pro  is a fictional nstration platform.
 </p>
 </main>
 <script>

@@ -34,14 +34,14 @@ def history():
             SELECT id, recipient_name, bank_name, account_number,
                    amount, reference, created_at,
                    'bank' AS transaction_type
-            FROM demo_transactions WHERE user_id=?
+            FROM _transactions WHERE user_id=?
 
             UNION ALL
 
             SELECT id, network AS recipient_name, 'Airtime' AS bank_name,
                    phone AS account_number, amount, reference, created_at,
                    'airtime' AS transaction_type
-            FROM demo_airtime_transactions WHERE user_id=?
+            FROM _airtime_transactions WHERE user_id=?
         )
         ORDER BY created_at DESC, id DESC
     """, (session["user_id"], session["user_id"])).fetchall()

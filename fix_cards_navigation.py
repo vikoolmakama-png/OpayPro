@@ -27,7 +27,7 @@ if "def cards_page():" not in code:
 def cards_page():
     con = db()
     user = con.execute(
-        "SELECT fullname FROM demo_users WHERE id=?",
+        "SELECT fullname FROM _users WHERE id=?",
         (session["user_id"],)
     ).fetchone()
     con.close()
