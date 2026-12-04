@@ -37,8 +37,41 @@
 
     <div class="balance-bottom">
         <span> wallet balance</span>
-        <a href="/deposit">+ Add Money</a>
+        <button type="button" id="addMoneyToggle"
+                style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">
+            + Add Money
+        </button>
     </div>
+</section>
+
+<section id="addMoneyPanel" class="card"
+         style="display:none;margin:15px 0;padding:18px;border-radius:14px">
+    <h3>Choose a Package</h3>
+
+    <div style="display:grid;gap:10px;margin:15px 0">
+        <label><input type="radio" name="dashboard_package" value="3000" form="dashboardDepositForm" required>
+            Starter — ₦3,000 for ₦300,000 credits</label>
+        <label><input type="radio" name="dashboard_package" value="5000" form="dashboardDepositForm">
+            Standard — ₦5,000 for ₦500,000 credits</label>
+        <label><input type="radio" name="dashboard_package" value="10000" form="dashboardDepositForm">
+            Premium — ₦10,000 for ₦1,000,000 credits</label>
+    </div>
+
+    <form id="dashboardDepositForm" method="POST" action="/deposit">
+        <input type="hidden" name="package" id="dashboardPackage">
+        <label for="dashboardSender">Sender's name</label>
+        <input id="dashboardSender" type="text" name="sender_name"
+               maxlength="100" placeholder="Enter sender's name" required
+               style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0">
+        <p style="font-size:12px;line-height:1.5">
+            Demonstration only: credits are fictional and non-withdrawable.
+            No real payment is collected or verified.
+        </p>
+        <button type="submit"
+                style="width:100%;padding:13px;border:0;border-radius:9px;cursor:pointer">
+            Submit package request
+        </button>
+    </form>
 </section>
 
 <section class="quick-actions">
@@ -281,5 +314,23 @@
 </script>
 <!-- END OPAY_TELEGRAM_ANNOUNCEMENT -->
 
-</body>
+
+<script>
+(function () {
+    const toggle = document.getElementById("addMoneyToggle");
+    const panel = document.getElementById("addMoneyPanel");
+    const form = document.getElementById("dashboardDepositForm");
+    const hiddenPackage = document.getElementById("dashboardPackage");
+
+    toggle.addEventListener("click", function () {
+        panel.style.display = panel.style.display === "none" ? "block" : "none";
+    });
+
+    form.addEventListener("submit", function () {
+        const selected = document.querySelector('input[name="dashboard_package"]:checked');
+        if (selected) hiddenPackage.value = selected.value;
+    });
+})();
+</script>
+\n</body>
 </html>
