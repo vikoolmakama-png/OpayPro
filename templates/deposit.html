@@ -34,7 +34,7 @@ body{margin:0;background:#f3f7f5;color:#17251e;font-family:Arial,Helvetica,sans-
 .account-row span{font-size:13px;color:#c6e7d3}
 .account-row strong{text-align:right;font-size:14px}
 .copy-btn{background:#ffffff20;color:white;border:1px solid #ffffff50;border-radius:8px;padding:8px 11px;font-size:11px;cursor:pointer}
-.demo-warning{background:#fff7e6;border:1px solid #f0dfb9;color:#76551b;border-radius:12px;padding:14px;font-size:12px;line-height:1.6;margin-top:14px}
+.-warning{background:#fff7e6;border:1px solid #f0dfb9;color:#76551b;border-radius:12px;padding:14px;font-size:12px;line-height:1.6;margin-top:14px}
 label{display:block;font-size:13px;font-weight:bold;margin:16px 0 8px}
 input,select{width:100%;padding:15px;border:1px solid #dce6df;border-radius:11px;font-size:15px;background:white;outline:none}
 input:focus,select:focus{border-color:#0a9954}
@@ -68,7 +68,7 @@ input:focus,select:focus{border-color:#0a9954}
 <section class="card">
     <div class="balance">
         <div>
-            <small>Available Demo Balance</small>
+            <small>Available  Balance</small>
             <h2>₦{{ "{:,.2f}".format(balance) }}</h2>
         </div>
         <span class="badge">{% if activated %}ACTIVE{% else %}NOT ACTIVE{% endif %}</span>
@@ -83,7 +83,7 @@ input:focus,select:focus{border-color:#0a9954}
             <h3>Starter Package</h3>
             <span class="tag">STARTER</span>
         </div>
-        <p>Starter demonstration package</p>
+        <p>Starter nstration package</p>
         <div class="credit">₦300,000</div>
         <p>Package selection: ₦3,000</p>
     </div>
@@ -93,7 +93,7 @@ input:focus,select:focus{border-color:#0a9954}
             <h3>Standard Package</h3>
             <span class="tag">STANDARD</span>
         </div>
-        <p>Standard demonstration package</p>
+        <p>Standard nstration package</p>
         <div class="credit">₦500,000</div>
         <p>Package selection: ₦5,000</p>
     </div>
@@ -103,7 +103,7 @@ input:focus,select:focus{border-color:#0a9954}
             <h3>Premium Package</h3>
             <span class="tag">POPULAR</span>
         </div>
-        <p>Premium demonstration package</p>
+        <p>Premium nstration package</p>
         <div class="credit">₦1,000,000</div>
         <p>Package selection: ₦10,000</p>
     </div>
@@ -128,11 +128,11 @@ input:focus,select:focus{border-color:#0a9954}
         </div>
     </div>
 
-    <div class="demo-warning">
-        <strong>⚠️ DEMONSTRATION ONLY</strong><br>
-        The account details above are displayed for demonstration purposes only.
+    <div class="-warning">
+        <strong>⚠️ NSTRATION ONLY</strong><br>
+        The account details above are displayed for nstration purposes only.
         Do not transfer real money. Package credits are fictional, non-withdrawable
-        demo credits. This website does not collect, verify or process real payments.
+         credits. This website does not collect, verify or process real payments.
     </div>
 </section>
 
@@ -147,16 +147,16 @@ input:focus,select:focus{border-color:#0a9954}
         <label for="package">Select Package</label>
         <select id="package" name="package" required>
             <option value="">Choose a package</option>
-            <option value="3000">Starter — ₦3,000 / ₦300,000 demo credits</option>
-            <option value="5000">Standard — ₦5,000 / ₦500,000 demo credits</option>
-            <option value="10000">Premium — ₦10,000 / ₦1,000,000 demo credits</option>
+            <option value="3000">Starter — ₦3,000 / ₦300,000  credits</option>
+            <option value="5000">Standard — ₦5,000 / ₦500,000  credits</option>
+            <option value="10000">Premium — ₦10,000 / ₦1,000,000  credits</option>
         </select>
 
         <button class="submit-btn" type="submit">Submit Package Request →</button>
     </form>
 
     <p style="font-size:12px;color:#829087;text-align:center;line-height:1.6">
-        Your demo request will remain pending until an administrator approves it.
+        Your  request will remain pending until an administrator approves it.
     </p>
 </section>
 
@@ -166,7 +166,7 @@ input:focus,select:focus{border-color:#0a9954}
     {% for item in requests %}
     <div class="history-item">
         <div class="balance">
-            <strong>₦{{ "{:,.0f}".format(item.demo_credit) }}</strong>
+            <strong>₦{{ "{:,.0f}".format(item._credit) }}</strong>
             <span class="status">{{ item.status }}</span>
         </div>
         <p>Package: ₦{{ "{:,.0f}".format(item.package_amount) }}</p>
@@ -182,7 +182,7 @@ input:focus,select:focus{border-color:#0a9954}
 </main>
 
 <footer class="footer">
-    OPay Pro · Demonstration wallet environment<br>
+    OPay Pro · nstration wallet environment<br>
     No real banking transactions are processed.
 </footer>
 
@@ -191,11 +191,11 @@ function copyAccount(){
     const number = "5351723663";
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(number).then(
-            () => alert("Demo account number copied."),
+            () => alert(" account number copied."),
             () => alert("Account number: " + number)
         );
     } else {
-        alert("Demo account number: " + number);
+        alert(" account number: " + number);
     }
 }
 </script>
